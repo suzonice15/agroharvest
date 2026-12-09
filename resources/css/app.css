@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces/standard.css';
+@import '@fontsource-variable/inter';
+
+@source '../views';
+
+/* ---------- Design tokens ---------- */
+@theme {
+    --font-display: 'Fraunces Variable', Georgia, serif;
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-forest-950: #0a1f14;
+    --color-forest-900: #0f2e1d;
+    --color-forest-800: #14402a;
+    --color-forest-700: #1b5937;
+    --color-leaf-600: #3f9a3d;
+    --color-leaf-500: #5db84a;
+    --color-leaf-400: #86cf6b;
+    --color-leaf-100: #e3f3da;
+    --color-sand-50: #fbf8f2;
+    --color-sand-100: #f4eee1;
+    --color-sand-200: #e9dfca;
+    --color-sand-400: #c9b48a;
+    --color-ink: #17261d;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { @apply bg-white font-sans text-ink antialiased; overflow-x: hidden; }
+    h1, h2, h3, h4 { @apply font-display tracking-tight; }
+    :focus-visible { outline: 2px solid var(--color-leaf-500); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+}
+
+@layer components {
+    .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+    .section { @apply py-20 sm:py-28; }
+    .eyebrow { @apply mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-leaf-600; }
+    .eyebrow::before { content: ''; @apply h-px w-8 bg-current; }
+    .display-xl { @apply text-5xl leading-[1.02] font-light sm:text-6xl lg:text-8xl; }
+    .display-lg { @apply text-4xl leading-[1.08] font-light sm:text-5xl lg:text-6xl; }
+    .display-md { @apply text-3xl leading-tight font-normal sm:text-4xl; }
+    .link-arrow { @apply inline-flex items-center gap-2 text-sm font-semibold text-forest-800 transition-colors hover:text-leaf-600; }
+    .link-arrow span { @apply transition-transform duration-300 group-hover:translate-x-1; }
+
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-all duration-300 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn-primary { @apply bg-leaf-500 text-forest-950 hover:bg-leaf-400; }
+    .btn-dark { @apply bg-forest-900 text-white hover:bg-forest-700; }
+    .btn-outline { @apply border border-white/60 text-white hover:bg-white hover:text-forest-900; }
+    .btn-outline-dark { @apply border border-forest-900/30 text-forest-900 hover:bg-forest-900 hover:text-white; }
+
+    .field { @apply w-full rounded-lg border border-sand-200 bg-white px-4 py-3 text-sm transition focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-500/30; }
+    .field[aria-invalid='true'] { @apply border-red-500 ring-2 ring-red-500/20; }
+    .field-error { @apply mt-1.5 text-xs text-red-600; }
+    .prose-ah p { @apply mb-5 text-lg leading-relaxed text-ink/80; }
+    .prose-ah h2 { @apply mt-12 mb-4 text-3xl; }
+}
+
+/* ---------- Motion ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+.hero-slide { opacity: 0; transition: opacity 1.6s ease; }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { transform: scale(1.08); transition: transform 9s linear; }
+.hero-slide.is-active img { transform: scale(1); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 1.1s var(--ease-out-expo) both; animation-delay: var(--d, 0ms); }
+
+.img-zoom img { transition: transform 1.2s var(--ease-out-expo); }
+.img-zoom:hover img { transform: scale(1.06); }
+
+.skeleton { background: linear-gradient(90deg, var(--color-sand-100) 25%, var(--color-sand-50) 50%, var(--color-sand-100) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.spinner { width: 1rem; height: 1rem; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
