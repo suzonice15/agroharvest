@@ -47,7 +47,7 @@
     @endforeach
 </div>
 
-@if($messages->isNotEmpty() || $applications->isNotEmpty())
+@if($messages->isNotEmpty())
 <div class="mt-8 grid gap-6 lg:grid-cols-2">
     @if($me->allows('messages'))
     <section class="card p-6">
@@ -58,16 +58,6 @@
                 @unless($m->read_at)<span class="badge bg-gold-400 text-forest-950">New</span>@endunless
             </a>
         @empty<p class="text-sm text-ink/55">No messages yet.</p>@endforelse
-    </section>
-    @endif
-    @if($me->allows('applications'))
-    <section class="card p-6">
-        <h2 class="mb-3 text-lg font-bold text-forest-900">Latest applications</h2>
-        @forelse($applications as $a)
-            <a href="{{ route('admin.resource.show', ['applications', $a->id]) }}" class="block border-t border-mist-200 py-3 first:border-0 hover:text-leaf-600">
-                <span class="block font-medium">{{ $a->name }}</span><span class="block text-sm text-ink/55">{{ $a->job?->title ?? 'Removed position' }} · {{ $a->created_at->diffForHumans() }}</span>
-            </a>
-        @empty<p class="text-sm text-ink/55">No applications yet.</p>@endforelse
     </section>
     @endif
 </div>

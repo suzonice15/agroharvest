@@ -8,7 +8,7 @@
 @endpush
 
 @section('content')
-<section class="bg-sand-50 pb-20 pt-32 sm:pt-40">
+<section class="bg-sand-50 pb-20 pt-28 sm:pt-32">
     <div class="container-x">
         <nav aria-label="Breadcrumb" class="mb-8 text-sm text-ink/60"><a href="{{ route('products.index') }}" class="hover:text-leaf-600">Products and Services</a> / <a href="{{ route('products.index', ['category' => $product->category]) }}" class="hover:text-leaf-600">{{ $product->categoryLabel() }}</a></nav>
         <div class="grid items-center gap-12 lg:grid-cols-2">

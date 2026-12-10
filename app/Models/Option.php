@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-/** Admin-editable dropdown choices (story categories, job types …). */
+/** Admin-editable dropdown choices (story / news / product categories). */
 class Option extends Model
 {
     use Trackable;
@@ -20,7 +20,6 @@ class Option extends Model
         'story_category' => ['story_categories', 'stories', 'category'],
         'news_category' => ['news_categories', 'news_articles', 'category'],
         'product_category' => ['product_categories', 'products', 'category'],
-        'job_type' => ['job_types', 'job_openings', 'type'],
     ];
 
     protected function casts(): array
@@ -38,8 +37,7 @@ class Option extends Model
 
     public function adminDefaults(array $data): array
     {
-        // Job types are stored as their visible text; everything else as a URL-safe code.
-        $base = $this->group === 'job_type' ? $data['label'] : (Str::slug($data['label']) ?: 'option');
+        $base = Str::slug($data['label']) ?: 'option';
         $c = $base;
         for ($i = 2; static::withTrashed()->where('group', $this->group)->where('key', $c)->exists(); $i++) {
             $c = $base.'-'.$i;

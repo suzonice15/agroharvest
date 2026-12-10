@@ -1,6 +1,6 @@
 @php
     $c = config('agroharvest.contact');
-    $quick = ['About Agro Harvest' => route('about'), 'Our Stories' => route('stories.index'), 'Products and Services' => route('products.index'), 'Sustainability' => route('sustainability'), 'Newsroom' => route('news.index'), 'Careers' => route('careers.index'), 'Contact' => route('contact')];
+    $quick = ['About Agro Harvest' => route('about'), 'Our Stories' => route('stories.index'), 'Products and Services' => route('products.index'), 'Sustainability' => route('sustainability'), 'Newsroom' => route('news.index'), 'Contact' => route('contact')];
     $icons = [
         'Facebook' => 'M14 8V6.5c0-.8.2-1.2 1.3-1.2H17V2.1C16.6 2 15.700 2 14.800 2 12.400 2 10.800 3.500 10.800 6.100V8H8v3.500h2.800V22H14V11.500h2.600L17 8h-3Z',
         'LinkedIn' => 'M4.500 8.500h3V20h-3V8.500ZM6 3.500a1.750 1.750 0 1 1 0 3.500 1.750 1.750 0 0 1 0-3.500ZM9.500 8.500h2.900v1.600c.5-.9 1.600-1.800 3.300-1.800 3.400 0 4 2.200 4 5.100V20h-3v-5.800c0-1.400 0-3.100-1.900-3.100s-2.200 1.500-2.200 3V20h-3V8.500Z',

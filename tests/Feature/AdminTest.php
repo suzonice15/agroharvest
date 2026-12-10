@@ -259,7 +259,7 @@ class AdminTest extends TestCase
     {
         config(['cache.default' => 'file']);
         \Illuminate\Support\Facades\Cache::flush();
-        foreach (['/', '/about-agro-harvest', '/sustainability', '/our-stories', '/newsroom', '/products-and-services', '/careers'] as $url) {
+        foreach (['/', '/about-agro-harvest', '/sustainability', '/our-stories', '/newsroom', '/products-and-services'] as $url) {
             $this->get($url)->assertOk();
             $this->get($url)->assertOk(); // served from the real cache store
         }
@@ -270,18 +270,14 @@ class AdminTest extends TestCase
     {
         $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /admin')->assertSee('/sitemap.xml');
         $story = Story::create(['slug' => 'seo-story', 'title' => 'SEO Story', 'category' => 'featured', 'excerpt' => 'Summary here', 'body' => '<p>b</p>', 'image' => 'crop-rows', 'author' => 'Ann', 'read_time' => '1', 'published_at' => '2026-01-01']);
-        $job = \App\Models\JobOpening::create(['slug' => 'agronomist', 'title' => 'Agronomist', 'department' => 'Field', 'location' => 'Dhaka', 'type' => 'Full-time', 'summary' => 's', 'responsibilities' => ['a'], 'requirements' => ['b'], 'is_open' => true, 'posted_at' => '2026-01-01']);
 
         $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
         $this->assertStringContainsString('/our-stories/seo-story', $xml);
-        $this->assertStringContainsString('/careers/agronomist', $xml);
+        $this->get('/careers')->assertNotFound();
         $this->assertStringNotContainsString('/admin', $xml);
 
         $this->get('/')->assertSee('application/ld+json', false)->assertSee('"@type":"Organization"', false)->assertSee('twitter:title', false)->assertSee('index, follow', false);
         $this->get('/our-stories/seo-story')->assertSee('"@type":"Article"', false)->assertSee('BreadcrumbList', false)->assertSee('article:published_time', false);
-        $this->get('/careers/agronomist')->assertSee('"@type":"JobPosting"', false)->assertSee('FULL_TIME', false);
-        $job->forceFill(['is_open' => false])->save();
-        $this->get('/careers/agronomist')->assertSee('noindex', false);
 
         config(['agroharvest.seo.analytics_id' => 'G-TEST12345', 'agroharvest.seo.verification' => 'abc123']);
         $this->get('/')->assertSee('googletagmanager.com/gtag/js?id=G-TEST12345', false)->assertSee('google-site-verification', false);

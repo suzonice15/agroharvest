@@ -63,18 +63,4 @@ class Seo
             'category' => $p->categoryLabel(), 'brand' => ['@type' => 'Brand', 'name' => config('agroharvest.name')],
         ];
     }
-
-    public static function job($j): array
-    {
-        $type = ['Full-time' => 'FULL_TIME', 'Part-time' => 'PART_TIME', 'Contract' => 'CONTRACTOR', 'Internship' => 'INTERN'][$j->type] ?? 'OTHER';
-        $desc = '<p>'.e($j->summary).'</p><ul>'.collect($j->responsibilities)->map(fn ($r) => '<li>'.e($r).'</li>')->implode('').'</ul>';
-
-        return [
-            '@context' => 'https://schema.org', '@type' => 'JobPosting',
-            'title' => $j->title, 'description' => $desc, 'datePosted' => $j->posted_at->toDateString(),
-            'employmentType' => $type, 'industry' => 'Agriculture', 'occupationalCategory' => $j->department,
-            'hiringOrganization' => ['@type' => 'Organization', 'name' => config('agroharvest.name'), 'sameAs' => url('/')],
-            'jobLocation' => ['@type' => 'Place', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => $j->location]],
-        ];
-    }
 }

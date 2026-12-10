@@ -45,9 +45,9 @@ return ['pages' => [
         'news_eyebrow' => ['News · small line', 'Newsroom'],
         'news_title' => ['News · headline', 'Latest from Agro Harvest'],
         'news_btn' => ['News · button', 'Visit Newsroom'],
-        'cta_title' => ['Bottom banner · headline', 'Join us in growing a better tomorrow'],
-        'cta_text' => ['Bottom banner · text', 'Explore a career with Agro Harvest or talk to our team about your farm.', 'textarea'],
-        'cta_label' => ['Bottom banner · button', 'Explore Careers'],
+        'cta_title' => ['Bottom banner · headline', 'Let’s grow a better tomorrow together'],
+        'cta_text' => ['Bottom banner · text', 'Talk to our team about your farm, your crops and what a better harvest looks like for you.', 'textarea'],
+        'cta_label' => ['Bottom banner · button', 'Contact Us'],
     ]],
 
     'about' => ['label' => 'About page', 'url' => 'about', 'fields' => [
@@ -93,28 +93,12 @@ return ['pages' => [
         'cta_image' => ['Bottom banner · background', 'soil-hands', 'image'],
     ]],
 
-    'careers' => ['label' => 'Careers page', 'url' => 'careers.index', 'fields' => [
-        'seo_title' => ['Browser / Google title', 'Careers'],
-        'seo_description' => ['Google description', 'Build a career with purpose at Agro Harvest. Explore our culture, benefits and open positions.', 'textarea'],
-        'hero_eyebrow' => ['Top banner · small line', 'Careers'],
-        'hero_title' => ['Top banner · headline', 'Grow your career with us'],
-        'hero_text' => ['Top banner · text', 'Join a team that is helping agriculture grow stronger and greener.', 'textarea'],
-        'hero_image' => ['Top banner · image (landscape)', 'field-workers', 'image'],
-        'hero_btn' => ['Top banner · button', 'View Open Positions'],
-        'why_eyebrow' => ['Culture · small line', 'Why Work With Us'],
-        'why_title' => ['Culture · headline', 'Work that matters, in a culture that cares'],
-        'open_eyebrow' => ['Openings · small line', 'Career Opportunities'],
-        'open_title' => ['Openings · headline', 'Open positions'],
-        'empty_title' => ['When no jobs are open · title', 'No open positions right now'],
-        'empty_text' => ['When no jobs are open · text', 'Check back soon, or send us your details through the contact page.', 'textarea'],
-    ]],
-
     'contact' => ['label' => 'Contact page', 'url' => 'contact', 'fields' => [
         'seo_title' => ['Browser / Google title', 'Contact'],
-        'seo_description' => ['Google description', 'Get in touch with Agro Harvest — questions about products, partnerships, careers or media.', 'textarea'],
+        'seo_description' => ['Google description', 'Get in touch with Agro Harvest — questions about products, partnerships or media.', 'textarea'],
         'hero_eyebrow' => ['Top banner · small line', 'Contact'],
         'hero_title' => ['Top banner · headline', 'Let’s start a conversation'],
-        'hero_text' => ['Top banner · text', 'Questions about our products, partnerships or careers? We’d love to hear from you.', 'textarea'],
+        'hero_text' => ['Top banner · text', 'Questions about our products or partnerships? We’d love to hear from you.', 'textarea'],
         'hero_image' => ['Top banner · image (landscape)', 'wheat-handshake', 'image'],
         'info_title' => ['Contact box · title', 'Contact information'],
         'info_note' => ['Contact box · small note (type - to hide it)', 'Placeholder details — to be replaced with official company contacts.'],
@@ -143,7 +127,7 @@ return ['pages' => [
         'hero_image' => ['Top banner · image (landscape)', 'green-hills', 'image'],
     ]],
 
-    'products' => ['label' => 'Products page', 'url' => 'products.index', 'fields' => [
+    'products' => ['label' => 'Seed page', 'url' => 'products.index', 'fields' => [
         'seo_title' => ['Browser / Google title', 'Products and Services'],
         'seo_description' => ['Google description', 'Seeds, crop solutions, soil nutrition, farming technology and advisory services from Agro Harvest.', 'textarea'],
         'hero_eyebrow' => ['Top banner · small line', 'Products and Services'],

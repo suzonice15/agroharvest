@@ -21,11 +21,11 @@ $opt = [
 
 return [
     'groups' => [
-        'Content' => ['stories', 'news', 'products', 'jobs'],
+        'Content' => ['stories', 'news', 'products'],
         'Homepage & About' => ['slides', 'stats', 'team', 'values'],
-        'Sustainability & Careers' => ['pillars', 'goals', 'culture'],
-        'Inbox' => ['messages', 'applications', 'subscribers'],
-        'Dropdown lists' => ['story_categories', 'news_categories', 'product_categories', 'job_types'],
+        'Sustainability' => ['pillars', 'goals'],
+        'Inbox' => ['messages', 'subscribers'],
+        'Dropdown lists' => ['story_categories', 'news_categories', 'product_categories'],
         'Users & access' => ['users', 'roles'],
     ],
 
@@ -62,7 +62,7 @@ return [
         ],
 
         'products' => [
-            'slug_from' => 'name', 'model' => \App\Models\Product::class, 'label' => 'Products & Services', 'singular' => 'Product', 'icon' => 'box',
+            'slug_from' => 'name', 'model' => \App\Models\Product::class, 'label' => 'Seed', 'singular' => 'Seed', 'icon' => 'box',
             'order' => ['sort', 'asc'], 'actions' => $full, 'public' => 'products.show', 'search' => ['name'],
             'columns' => ['image' => 'Image', 'name' => 'Name', 'category' => 'Category', 'is_featured' => 'Featured', 'sort' => 'Order'],
             'fields' => [
@@ -74,23 +74,6 @@ return [
                 ['name' => 'image', 'label' => 'Image', 'type' => 'image', 'rules' => 'required', 'size' => '1200 × 1500 px (portrait, 4:5)', 'min' => [800, 1000]],
                 ['name' => 'sort', 'label' => 'Display order', 'type' => 'number', 'rules' => 'nullable|integer|min:0', 'default' => 0],
                 ['name' => 'is_featured', 'label' => 'Show on homepage', 'type' => 'checkbox'],
-            ],
-        ],
-
-        'jobs' => [
-            'slug_from' => 'title', 'model' => \App\Models\JobOpening::class, 'label' => 'Job openings', 'singular' => 'Job opening', 'icon' => 'briefcase',
-            'order' => ['posted_at', 'desc'], 'actions' => $full, 'public' => 'careers.show', 'search' => ['title'],
-            'columns' => ['title' => 'Title', 'department' => 'Department', 'type' => 'Type', 'is_open' => 'Open', 'posted_at' => 'Posted'],
-            'fields' => [
-                ['name' => 'title', 'label' => 'Job title', 'type' => 'text', 'rules' => 'required|string|max:200'],
-                ['name' => 'department', 'label' => 'Department', 'type' => 'text', 'rules' => 'required|string|max:60'],
-                ['name' => 'location', 'label' => 'Location', 'type' => 'text', 'rules' => 'required|string|max:80'],
-                ['name' => 'type', 'label' => 'Employment type', 'type' => 'select', 'options' => 'config:agroharvest.job_types', 'quick_add' => 'job_types', 'rules' => 'required'],
-                ['name' => 'summary', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
-                ['name' => 'responsibilities', 'label' => 'Responsibilities', 'type' => 'lines', 'rules' => 'required|string', 'help' => 'One item per line.'],
-                ['name' => 'requirements', 'label' => 'Requirements', 'type' => 'lines', 'rules' => 'required|string', 'help' => 'One item per line.'],
-                ['name' => 'posted_at', 'label' => 'Posted date', 'type' => 'date', 'rules' => 'required|date', 'default' => 'today'],
-                ['name' => 'is_open', 'label' => 'Accepting applications', 'type' => 'checkbox', 'default' => true],
             ],
         ],
 
@@ -149,16 +132,9 @@ return [
             ['name' => 'sort', 'label' => 'Display order', 'type' => 'number', 'rules' => 'nullable|integer|min:0', 'default' => 0],
         ]],
 
-        'culture' => ['group' => 'culture', 'label' => 'Culture & benefits', 'singular' => 'Culture item', 'icon' => 'smile'] + ['model' => \App\Models\ContentItem::class, 'order' => ['sort', 'asc'], 'actions' => $full, 'columns' => ['title' => 'Title', 'text' => 'Text', 'sort' => 'Order'], 'fields' => [
-            ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:120'],
-            ['name' => 'text', 'label' => 'Description', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:500'],
-            ['name' => 'sort', 'label' => 'Display order', 'type' => 'number', 'rules' => 'nullable|integer|min:0', 'default' => 0],
-        ]],
-
         'story_categories' => ['group' => 'story_category', 'label' => 'Story categories', 'singular' => 'Story category', 'icon' => 'tag'] + $opt,
         'news_categories' => ['group' => 'news_category', 'label' => 'News types', 'singular' => 'News type', 'icon' => 'tag'] + $opt,
-        'product_categories' => ['group' => 'product_category', 'label' => 'Product categories', 'singular' => 'Product category', 'icon' => 'tag'] + $opt,
-        'job_types' => ['group' => 'job_type', 'label' => 'Employment types', 'singular' => 'Employment type', 'icon' => 'tag'] + $opt,
+        'product_categories' => ['group' => 'product_category', 'label' => 'Seed categories', 'singular' => 'Seed category', 'icon' => 'tag'] + $opt,
 
         'users' => [
             'model' => \App\Models\User::class, 'label' => 'Users', 'singular' => 'User', 'icon' => 'user', 'with' => 'role',
@@ -195,17 +171,6 @@ return [
             ],
         ],
 
-        'applications' => [
-            'model' => \App\Models\JobApplication::class, 'label' => 'Job applications', 'singular' => 'Application', 'icon' => 'file',
-            'order' => ['created_at', 'desc'], 'actions' => ['index', 'show', 'delete'], 'search' => ['name', 'email'], 'with' => 'job',
-            'columns' => ['name' => 'Applicant', 'email' => 'Email', 'job' => 'Position', 'created_at' => 'Received'],
-            'fields' => [
-                ['name' => 'name', 'label' => 'Name', 'type' => 'text'], ['name' => 'email', 'label' => 'Email', 'type' => 'text'],
-                ['name' => 'phone', 'label' => 'Phone', 'type' => 'text'], ['name' => 'job', 'label' => 'Position', 'type' => 'text'],
-                ['name' => 'cover_letter', 'label' => 'Cover letter', 'type' => 'textarea'], ['name' => 'resume_path', 'label' => 'Résumé', 'type' => 'file'],
-            ],
-        ],
-
         'subscribers' => [
             'model' => \App\Models\Subscriber::class, 'label' => 'Newsletter subscribers', 'singular' => 'Subscriber', 'icon' => 'inbox',
             'order' => ['created_at', 'desc'], 'actions' => ['index', 'delete'], 'search' => ['email'], 'export' => true,
@@ -225,6 +190,7 @@ return [
         'Contact details' => [
             ['key' => 'contact.email', 'label' => 'Email', 'type' => 'text'],
             ['key' => 'contact.phone', 'label' => 'Phone', 'type' => 'text'],
+            ['key' => 'contact.whatsapp', 'label' => 'WhatsApp number (shown in the menu bar)', 'type' => 'text', 'help' => 'With country code, for example +8801XXXXXXXXX. Leave empty to use the phone number above.'],
             ['key' => 'contact.address', 'label' => 'Address', 'type' => 'text'],
             ['key' => 'contact.hours', 'label' => 'Opening hours', 'type' => 'text'],
         ],

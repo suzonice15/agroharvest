@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\ContentItem;
-use App\Models\JobOpening;
 use App\Models\NewsArticle;
 use App\Models\Product;
 use App\Models\Slide;
@@ -83,22 +82,6 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        foreach ([
-            ['agronomist', 'Field Agronomist', 'Agronomy', 'Regional field office', 'Full-time', 'Advise growers on crop planning, nutrition and protection.'],
-            ['sustainability-officer', 'Sustainability Programme Officer', 'Sustainability', 'Head office', 'Full-time', 'Lead soil, water and climate-smart farming initiatives with partner farms.'],
-            ['farm-technology-specialist', 'Farm Technology Specialist', 'Technology', 'Hybrid', 'Full-time', 'Deploy and support irrigation, sensing and drone solutions.'],
-            ['marketing-communications-executive', 'Marketing & Communications Executive', 'Marketing', 'Head office', 'Full-time', 'Tell the Agro Harvest story across digital, print and field events.'],
-            ['supply-chain-coordinator', 'Supply Chain Coordinator', 'Operations', 'Warehouse & logistics', 'Full-time', 'Keep seed and input supply moving reliably to farmers.'],
-            ['agri-internship', 'Agribusiness Intern', 'Internship', 'Head office', 'Internship', 'Learn across agronomy, sales and operations in a 3-month programme.'],
-        ] as [$slug, $title, $dept, $loc, $type, $summary]) {
-            JobOpening::updateOrCreate(['slug' => $slug], [
-                'title' => $title, 'department' => $dept, 'location' => $loc, 'type' => $type, 'summary' => $summary,
-                'responsibilities' => ['Support Agro Harvest’s mission and farmer partners', 'Collaborate with cross-functional teams', 'Maintain accurate records and reports', 'Represent the company professionally'],
-                'requirements' => ['Relevant education or equivalent experience', 'Strong communication skills', 'Passion for agriculture and sustainability', 'Willingness to travel to field sites when required'],
-                'is_open' => true, 'posted_at' => now()->subDays(Str::length($slug) % 20 + 3),
-            ]);
-        }
-
         $this->seedSiteContent();
         $this->seedAdmin();
     }
@@ -125,9 +108,6 @@ class DatabaseSeeder extends Seeder
             foreach (config('agroharvest.values') as $i => $v) {
                 ContentItem::create(['group' => 'value', 'sort' => $i] + $v);
             }
-            foreach (config('agroharvest.culture') as $i => $v) {
-                ContentItem::create(['group' => 'culture', 'sort' => $i] + $v);
-            }
             foreach (config('agroharvest.sustainability.pillars') as $i => $v) {
                 ContentItem::create(['group' => 'pillar', 'sort' => $i, 'title' => $v['title'], 'text' => $v['text'], 'image' => $v['image']]);
             }
@@ -151,12 +131,12 @@ class DatabaseSeeder extends Seeder
         }
 
         \App\Models\Role::firstOrCreate(['slug' => 'admin'], ['name' => 'Administrator', 'description' => 'Full access to everything, including users and roles.']);
-        $content = ['stories', 'news', 'products', 'jobs', 'slides', 'stats', 'team', 'values', 'pillars', 'goals', 'culture'];
+        $content = ['stories', 'news', 'products', 'slides', 'stats', 'team', 'values', 'pillars', 'goals'];
         \App\Models\Role::firstOrCreate(['slug' => 'editor'], [
             'name' => 'Content editor',
             'description' => 'Writes and edits website content. Cannot manage users, settings or delete messages.',
             'permissions' => collect($content)->mapWithKeys(fn ($k) => [$k => ['view', 'create', 'edit', 'delete']])->all()
-                + ['messages' => ['view'], 'applications' => ['view']],
+                + ['messages' => ['view']],
         ]);
     }
 

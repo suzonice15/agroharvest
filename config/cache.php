@@ -141,7 +141,6 @@ return [
         \App\Models\Story::class,
         \App\Models\NewsArticle::class,
         \App\Models\Product::class,
-        \App\Models\JobOpening::class,
         \App\Models\Slide::class,
         \App\Models\Stat::class,
         \App\Models\TeamMember::class,

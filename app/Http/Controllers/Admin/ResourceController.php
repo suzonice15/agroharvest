@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\JobApplication;
 use App\Models\User;
 use App\Support\Admin;
 use App\Support\Img;
@@ -174,14 +173,6 @@ class ResourceController extends Controller
         $this->query($def)->onlyTrashed()->findOrFail($id)->restore();
 
         return redirect()->route('admin.resource.index', $resource)->with('status', "{$def['singular']} restored.");
-    }
-
-    public function resume($id): StreamedResponse
-    {
-        $app = JobApplication::findOrFail($id);
-        abort_unless($app->resume_path && Storage::exists($app->resume_path), 404);
-
-        return Storage::download($app->resume_path, Str::slug($app->name).'-resume.'.pathinfo($app->resume_path, PATHINFO_EXTENSION));
     }
 
     public function export(string $resource): StreamedResponse

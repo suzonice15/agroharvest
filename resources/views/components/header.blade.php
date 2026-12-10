@@ -21,19 +21,15 @@
         // ]],
         ['label' => 'News and Education', 'route' => 'news.index', 'match' => 'news.*', 'children' => collect(config('agroharvest.news_categories'))
             ->mapWithKeys(fn ($l, $k) => [$l => route('news.index', ['category' => $k])])->prepend(route('news.index'), 'Latest News')->all()],
-        ['label' => 'Careers', 'route' => 'careers.index', 'match' => 'careers.*', 'children' => [
-            'Why Work With Us' => route('careers.index').'#why',
-            'Open Positions' => route('careers.index').'#openings',
-        ]],
         ['label' => 'Contact Us', 'route' => 'contact', 'match' => 'contact', 'children' => []],
     ];
-    // Header sits on top of a dark hero until scrolled
-    $base = $transparent
-        ? 'text-white data-[scrolled]:bg-white/95 data-[scrolled]:text-forest-900 data-[scrolled]:shadow-sm data-[scrolled]:backdrop-blur'
-        : 'bg-white/95 text-forest-900 shadow-sm backdrop-blur';
+    // Solid menu bar: pictures start below it, never underneath
+    $base = 'bg-forest-900 text-white shadow-md';
+    $wa = trim((string) (config('agroharvest.contact.whatsapp') ?: config('agroharvest.contact.phone')));
+    $waDigits = preg_replace('/\D+/', '', $wa);
 @endphp
-<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 {{ $base }} group/h">
-    <div class="container-x flex h-20 items-center sm:h-24 justify-between gap-6">
+<header id="site-header" class="sticky top-0 z-50 {{ $base }} group/h">
+    <div class="container-x flex h-24 items-center justify-between gap-6">
         <x-logo />
 
         <nav class="hidden xl:block" aria-label="Main">
@@ -65,33 +61,50 @@
         </nav>
 
         <div class="flex items-center gap-3">
-            <a href="{{ route('products.index') }}" class="btn btn-primary hidden !px-5 !py-2.5 text-[13px] sm:inline-flex xl:hidden 2xl:inline-flex">Explore Our Solutions</a>
+            @if($waDigits)
+                <a href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp {{ $wa }}" class="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-1 text-white transition hover:bg-white/10 md:pr-4">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#25D366] text-white shadow-sm">
+                        <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.200-.4-2.300-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.5.100-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3ZM12 2a10 10 0 0 0-8.600 15l-1.400 5 5.200-1.400A10 10 0 1 0 12 2Zm0 18.300c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.300 8.300 0 1 1 12 20.300Z"/></svg>
+                    </span>
+                    <span class="hidden leading-tight md:block"><span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">WhatsApp</span><span class="block text-sm font-semibold">{{ $wa }}</span></span>
+                </a>
+            @endif
+            <a href="{{ route('products.index') }}" class="btn btn-primary hidden !px-5 !py-2.5 text-[13px] 2xl:inline-flex">Explore Our Solutions</a>
             <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu" class="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-current/30 xl:hidden">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
         </div>
     </div>
 
-    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-forest-950 text-white xl:hidden">
-        <ul class="container-x divide-y divide-white/10 py-4">
+    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-white/10 bg-forest-950 text-white xl:hidden">
+        <ul class="container-x divide-y divide-white/10 py-2">
             @foreach($nav as $item)
+                @php $active = request()->routeIs($item['match']); @endphp
                 <li>
                     @if($item['children'])
-                        <button type="button" data-accordion-btn aria-expanded="false" class="flex w-full cursor-pointer items-center justify-between py-4 text-left font-display text-2xl">
+                        <button type="button" data-accordion-btn aria-expanded="false" class="group flex min-h-14 w-full cursor-pointer items-center justify-between py-3 text-left text-[17px] font-semibold tracking-tight {{ $active ? 'text-leaf-400' : 'text-white' }}">
                             {{ $item['label'] }}
-                            <svg class="h-4 w-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 4.5 4 4 4-4"/></svg>
+                            <svg class="h-4 w-4 text-white/60 transition-transform duration-200 group-aria-expanded:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m2 4.5 4 4 4-4"/></svg>
                         </button>
-                        <ul class="hidden space-y-1 pb-4 pl-2 text-white/75">
+                        <ul class="mb-3 hidden space-y-0.5 border-l-2 border-leaf-500/50 pl-4">
                             @foreach($item['children'] as $label => $url)
-                                <li><a href="{{ $url }}" class="block py-1.5 text-sm">{{ $label }}</a></li>
+                                <li><a href="{{ $url }}" class="block rounded-md py-2.5 text-[15px] text-white/80 transition hover:text-leaf-400">{{ $label }}</a></li>
                             @endforeach
                         </ul>
                     @else
-                        <a href="{{ route($item['route']) }}" class="block py-4 font-display text-2xl">{{ $item['label'] }}</a>
+                        <a href="{{ route($item['route']) }}" class="flex min-h-14 items-center py-3 text-[17px] font-semibold tracking-tight {{ $active ? 'text-leaf-400' : 'text-white' }}">{{ $item['label'] }}</a>
                     @endif
                 </li>
             @endforeach
-            <li class="pt-5"><a href="{{ route('products.index') }}" class="btn btn-primary w-full">Explore Our Solutions</a></li>
         </ul>
+        <div class="container-x space-y-3 pb-6 pt-3">
+            <a href="{{ route('products.index') }}" class="btn btn-primary w-full !py-3.5 text-[15px]">Explore Our Solutions</a>
+            @if($waDigits)
+                <a href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2.5 rounded-full border border-white/25 py-3 text-[15px] font-semibold text-white">
+                    <svg viewBox="0 0 24 24" class="h-5 w-5 fill-[#25D366]" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.200-.4-2.300-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.5.100-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.600-.9-2.200-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3ZM12 2a10 10 0 0 0-8.600 15l-1.400 5 5.200-1.400A10 10 0 1 0 12 2Zm0 18.300c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.300 8.300 0 1 1 12 20.300Z"/></svg>
+                    WhatsApp {{ $wa }}
+                </a>
+            @endif
+        </div>
     </div>
 </header>

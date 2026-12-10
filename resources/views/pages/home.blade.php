@@ -6,7 +6,7 @@
 @section('content')
 
 {{-- HERO --}}
-<section class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-forest-950 text-white" aria-labelledby="hero-title">
+<section class="relative isolate flex min-h-[calc(100svh-6rem)] items-end overflow-hidden bg-forest-950 text-white" aria-labelledby="hero-title">
     @forelse($slides as $i => $slide)
         <div class="hero-slide absolute inset-0 -z-20 {{ $i === 0 ? 'is-active' : '' }}"><x-img :name="$slide->image" :alt="$slide->alt" :eager="$i === 0" sizes="100vw" /></div>
     @empty
@@ -14,7 +14,7 @@
     @endforelse
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/95 via-forest-950/65 to-forest-950/55"></div>
 
-    <div class="container-x pb-20 pt-40 sm:pb-28">
+    <div class="container-x pb-20 pt-32 sm:pb-28">
         <p class="eyebrow rise !text-white" style="--d:100ms">{{ t('home.hero_eyebrow') }}</p>
         <h1 id="hero-title" class="display-xl rise max-w-5xl" style="--d:250ms">{{ th('home.hero_title') }}</h1>
         <p class="rise mt-7 max-w-xl text-lg text-white/85 sm:text-xl" style="--d:450ms">{{ t('home.hero_text') }}</p>
@@ -131,5 +131,5 @@
     </div>
 </section>
 
-<x-cta-band :title="t('home.cta_title')" :text="t('home.cta_text')" :label="t('home.cta_label')" :href="route('careers.index')" />
+<x-cta-band :title="t('home.cta_title')" :text="t('home.cta_text')" :label="t('home.cta_label')" :href="route('contact')" />
 @endsection

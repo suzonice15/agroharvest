@@ -13,6 +13,7 @@ return [
     'contact' => [
         'email' => env('AH_EMAIL', 'hello@agroharvest.example'),
         'phone' => env('AH_PHONE', '+00 000 000 0000'),
+        'whatsapp' => env('AH_WHATSAPP', ''), // empty = use the phone number
         'address' => env('AH_ADDRESS', 'Company address — to be added'),
         'hours' => 'Sun – Thu, 9:00 – 17:00',
     ],
@@ -95,12 +96,6 @@ return [
         'update' => 'Company Updates',
     ],
 
-    'job_types' => [
-        'Full-time' => 'Full-time',
-        'Part-time' => 'Part-time',
-        'Contract' => 'Contract',
-        'Internship' => 'Internship',
-    ],
 
     'seo' => ['verification' => '', 'analytics_id' => ''],
 ];

@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\CareerController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\NewsletterController;
@@ -27,9 +26,6 @@ Route::get('/products-and-services/{product}', [ProductController::class, 'show'
 Route::get('/newsroom', [NewsController::class, 'index'])->name('news.index');
 Route::get('/newsroom/{article}', [NewsController::class, 'show'])->name('news.show');
 
-Route::get('/careers', [CareerController::class, 'index'])->name('careers.index');
-Route::get('/careers/{job}', [CareerController::class, 'show'])->name('careers.show');
-Route::post('/careers/{job}/apply', [CareerController::class, 'apply'])->name('careers.apply');
 
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:6,1');
@@ -62,7 +58,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('guide', [Admin\GuideController::class, 'index'])->name('guide');
         Route::get('account', [Admin\AccountController::class, 'edit'])->name('account');
         Route::put('account', [Admin\AccountController::class, 'update'])->name('account.update');
-        Route::get('applications/{id}/resume', [Admin\ResourceController::class, 'resume'])->name('applications.resume');
 
         Route::controller(Admin\ResourceController::class)->prefix('{resource}')->group(function () {
             Route::get('/', 'index')->name('resource.index');

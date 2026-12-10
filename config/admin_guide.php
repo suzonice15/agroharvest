@@ -27,16 +27,10 @@ return [
         'tips' => ['Articles are sorted by publish date, newest first.', 'News types come from Dropdown lists → News types.'],
     ],
     'products' => [
-        'where' => 'Products and Services page, product detail pages, the footer links and the homepage.',
+        'where' => 'The Seed menu and page (its detail pages, the footer links and the homepage).',
         'url' => 'products.index',
-        'steps' => ['Click "Add product".', 'Enter name, category, short summary and full description.', 'Write one key benefit per line in "Key benefits".', 'Upload an image (portrait 1200 × 1500 px).', 'Use Display order (small number = first) and tick "Show on homepage" if wanted.'],
-        'tips' => ['Categories come from Dropdown lists → Product categories.'],
-    ],
-    'jobs' => [
-        'where' => 'Careers page (open positions) and each job detail page with its application form.',
-        'url' => 'careers.index',
-        'steps' => ['Click "Add job opening".', 'Fill title, department, location and employment type.', 'Write responsibilities and requirements — one item per line.', 'Keep "Accepting applications" ticked while the job is open.'],
-        'tips' => ['Untick "Accepting applications" to close a job without deleting it.', 'Applications arrive in Inbox → Job applications.'],
+        'steps' => ['Click "Add seed".', 'Enter name, category, short summary and full description.', 'Write one key benefit per line in "Key benefits".', 'Upload an image (portrait 1200 × 1500 px).', 'Use Display order (small number = first) and tick "Show on homepage" if wanted.'],
+        'tips' => ['Categories come from Dropdown lists → Seed categories.'],
     ],
     'slides' => [
         'where' => 'The big image slider at the top of the homepage.',
@@ -74,23 +68,11 @@ return [
         'steps' => ['Click "Add goal".', 'Enter a title and a short description.'],
         'tips' => [],
     ],
-    'culture' => [
-        'where' => 'The "Life at Agro Harvest" benefits on the Careers page.',
-        'url' => 'careers.index',
-        'steps' => ['Click "Add culture item".', 'Enter a title and a short description.'],
-        'tips' => [],
-    ],
     'messages' => [
         'where' => 'Nothing is public. Messages sent through the Contact page land here.',
         'url' => 'contact',
         'steps' => ['Open a message to read it (it is then marked as read).', 'Click "Reply by email" to answer from your mail program.'],
         'tips' => ['Deleted messages go to Trash and can be restored.'],
-    ],
-    'applications' => [
-        'where' => 'Nothing is public. Job applications from the Careers pages land here.',
-        'url' => 'careers.index',
-        'steps' => ['Open an application to read the cover letter.', 'Click "Download résumé" to get the uploaded CV.'],
-        'tips' => ['The position name stays visible even if the job is deleted later.'],
     ],
     'subscribers' => [
         'where' => 'Nothing is public. Emails collected by the newsletter box in the footer.',
@@ -111,16 +93,10 @@ return [
         'tips' => ['A type that is used by articles cannot be deleted — hide it instead.'],
     ],
     'product_categories' => [
-        'where' => 'The Category dropdown for products, the filter tabs on Products and Services, the menu and the footer links.',
+        'where' => 'The Category dropdown for seeds, the filter tabs on the Seed page, the menu and the footer links.',
         'url' => 'products.index',
-        'steps' => ['Click "Add product category" and type a name.', 'Arrange with Display order.'],
-        'tips' => ['A category that is used by products cannot be deleted — hide it instead.'],
-    ],
-    'job_types' => [
-        'where' => 'The Employment type dropdown when you add a job (for example Full-time, Contract).',
-        'url' => 'careers.index',
-        'steps' => ['Click "Add employment type" and type a name.'],
-        'tips' => ['A type that is used by a job cannot be deleted.'],
+        'steps' => ['Click "Add seed category" and type a name.', 'Arrange with Display order.'],
+        'tips' => ['A category that is used by seeds cannot be deleted — hide it instead.'],
     ],
     'users' => [
         'where' => 'Nothing is public. These are the people who can log in to this admin panel.',
@@ -147,7 +123,7 @@ return [
         'tips' => ['The sitemap (/sitemap.xml) and robots.txt update by themselves.', 'Write a different title and summary for every page — Google ignores duplicates.', 'Use clear cover images at the recommended size; they become the preview picture when shared.'],
     ],
     'content' => [
-        'where' => 'Every headline, paragraph, button label and picture written into the pages: Home, About, Sustainability, Careers, Contact, Stories, Newsroom, Products, plus the Privacy and Terms pages.',
+        'where' => 'Every headline, paragraph, button label and picture written into the pages: Home, About, Sustainability, Contact, Stories, Newsroom, Seed, plus the Privacy and Terms pages.',
         'url' => 'home',
         'steps' => ['Open Page content and pick a page tab (for example "Home page").', 'Change any text box or picture. Each box is named after the place it appears, such as "Hero · big headline".', 'Wrap a word in *stars* in a headline to colour it green, for example Growing a *Better* Tomorrow.', 'Click Save changes and open the page to see it.', 'Texts for stories, products, jobs, team and so on are edited in their own menus; the "Google title/description" boxes control search-result text.'],
         'tips' => ['Clear a box and save to go back to the original text.', 'Picture boxes show the recommended size.'],

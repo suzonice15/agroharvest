@@ -3,7 +3,7 @@
 @section('description', $intro)
 
 @section('content')
-<section class="bg-sand-50 pb-16 pt-36 sm:pt-44"><div class="container-x"><p class="eyebrow">Legal</p><h1 class="display-lg text-forest-900">{{ $title }}</h1><p class="mt-4 max-w-2xl text-lg text-ink/70">{{ $intro }}</p></div></section>
+<section class="bg-sand-50 pb-16 pt-28 sm:pt-32"><div class="container-x"><p class="eyebrow">Legal</p><h1 class="display-lg text-forest-900">{{ $title }}</h1><p class="mt-4 max-w-2xl text-lg text-ink/70">{{ $intro }}</p></div></section>
 <section class="section"><div class="container-x"><div class="prose-ah max-w-3xl">
     {{ trich($bodyKey) }}
     <p class="mt-8">Questions about this page can be sent to <a href="mailto:{{ config('agroharvest.contact.email') }}" class="text-leaf-600 underline">{{ config('agroharvest.contact.email') }}</a>.</p>
