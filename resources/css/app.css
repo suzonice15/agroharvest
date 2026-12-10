@@ -22,6 +22,12 @@
     --color-sand-200: #e9dfca;
     --color-sand-400: #c9b48a;
     --color-ink: #17261d;
+    --color-gold-300: #f2d27b;
+    --color-gold-400: #e9b949;
+    --color-gold-500: #d6a02a;
+    --color-mist-50: #f4f7f3;
+    --color-mist-100: #e8eee6;
+    --color-mist-200: #d5ded2;
 
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -83,3 +89,35 @@
 
 .spinner { width: 1rem; height: 1rem; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* ---------- Admin panel ---------- */
+@layer components {
+    .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+    .card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgba(15,46,29,.06),0_8px_24px_-12px_rgba(15,46,29,.12)] ring-1 ring-mist-200; }
+
+    /* tables turn into stacked cards on phones */
+    @media (max-width: 767px) {
+        .rtable thead { display: none; }
+        .rtable, .rtable tbody, .rtable tr, .rtable td { display: block; width: 100%; min-width: 0; }
+        .rtable tr { @apply border-b border-mist-200 p-4; }
+        .rtable td { @apply flex items-center justify-between gap-4 px-0 py-1.5 text-right; }
+        .rtable td[data-label]::before { content: attr(data-label); @apply text-left text-xs font-semibold uppercase tracking-wider text-ink/45; }
+        .rtable td.actions { @apply justify-end pt-3; }
+    }
+
+    .swal-backdrop { @apply fixed inset-0 z-[100] grid place-items-center bg-forest-950/60 p-4 backdrop-blur-sm; animation: swal-fade .15s ease-out; }
+    .swal { @apply w-full max-w-sm rounded-2xl bg-white p-7 text-center shadow-2xl; animation: swal-pop .25s var(--ease-out-expo); }
+    .swal h3 { @apply mb-2 text-xl font-bold text-forest-900; }
+    .swal p { @apply mb-6 text-sm leading-relaxed text-ink/65; }
+    .swal-icon { @apply mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full border-4 text-3xl font-bold; }
+    .swal-danger { @apply border-red-200 text-red-500; }
+    .swal-ok { @apply border-leaf-400 text-leaf-600; }
+    .swal-actions { @apply flex justify-center gap-3; }
+    .swal-btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+
+    [data-toast] { @apply pointer-events-none fixed top-5 right-5 z-[110] flex max-w-sm translate-x-8 items-start gap-3 rounded-xl px-4 py-3 text-sm opacity-0 shadow-xl transition duration-300; }
+    [data-toast].toast-in { @apply pointer-events-auto translate-x-0 opacity-100; }
+}
+@keyframes swal-fade { from { opacity: 0; } }
+@keyframes swal-pop { from { opacity: 0; transform: scale(.9) translateY(10px); } }

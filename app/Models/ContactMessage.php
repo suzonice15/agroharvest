@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['name', 'email', 'phone', 'subject', 'message', 'ip_address'])]
 class ContactMessage extends Model
 {
+    use \App\Models\Concerns\Trackable;
+
     protected function casts(): array
     {
         return ['read_at' => 'datetime'];

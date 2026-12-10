@@ -11,7 +11,10 @@ class NewsletterController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validateWithBag('newsletter', ['newsletter_email' => ['required', 'email', 'max:120']]);
-        Subscriber::firstOrCreate(['email' => strtolower($data['newsletter_email'])]);
+        $subscriber = Subscriber::withTrashed()->firstOrCreate(['email' => strtolower($data['newsletter_email'])]);
+        if ($subscriber->trashed()) {
+            $subscriber->restore();
+        }
 
         return back()->with('newsletter_status', 'Thanks for subscribing!');
     }

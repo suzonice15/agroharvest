@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['slug', 'title', 'category', 'excerpt', 'body', 'image', 'author', 'read_time', 'is_featured', 'published_at'])]
 class Story extends Model
 {
+    use \App\Models\Concerns\Trackable;
+
     protected function casts(): array
     {
         return ['is_featured' => 'boolean', 'published_at' => 'date'];

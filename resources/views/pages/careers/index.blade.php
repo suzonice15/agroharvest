@@ -13,8 +13,8 @@
     <div class="container-x">
         <x-heading eyebrow="Why Work With Us" title="Work that matters, in a culture that cares" />
         <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach(config('agroharvest.culture') as $i => $c)
-                <div class="reveal border-t-2 border-leaf-500 pt-6" style="--d:{{ ($i % 3) * 100 }}ms"><h3 class="text-2xl text-forest-900">{{ $c['title'] }}</h3><p class="mt-3 text-ink/70">{{ $c['text'] }}</p></div>
+            @foreach($culture as $i => $c)
+                <div class="reveal border-t-2 border-leaf-500 pt-6" style="--d:{{ ($i % 3) * 100 }}ms"><h3 class="text-2xl text-forest-900">{{ $c->title }}</h3><p class="mt-3 text-ink/70">{{ $c->text }}</p></div>
             @endforeach
         </div>
     </div>

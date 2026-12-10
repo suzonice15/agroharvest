@@ -32,11 +32,11 @@
     <div class="container-x">
         <x-heading eyebrow="Our Values" title="What guides every decision" />
         <ol class="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach(config('agroharvest.values') as $i => $v)
+            @foreach($values as $i => $v)
                 <li class="reveal border-t border-forest-900/20 pt-6" style="--d:{{ $i * 80 }}ms">
                     <span class="font-display text-sm text-leaf-600">0{{ $i + 1 }}</span>
-                    <h3 class="mt-2 text-2xl text-forest-900">{{ $v['title'] }}</h3>
-                    <p class="mt-3 text-ink/70">{{ $v['text'] }}</p>
+                    <h3 class="mt-2 text-2xl text-forest-900">{{ $v->title }}</h3>
+                    <p class="mt-3 text-ink/70">{{ $v->text }}</p>
                 </li>
             @endforeach
         </ol>
@@ -47,10 +47,10 @@
     <div class="container-x">
         <x-heading eyebrow="Our Impact" title="Achievements & statistics" text="Illustrative sample figures shown for design purposes — to be replaced with verified company data." />
         <dl class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-sand-400/40 lg:grid-cols-4">
-            @foreach(config('agroharvest.stats') as $s)
+            @foreach($stats as $s)
                 <div class="reveal bg-sand-50 p-8">
-                    <dd class="font-display text-5xl text-forest-900 sm:text-6xl"><span data-count="{{ $s['value'] }}">{{ $s['value'] }}</span>{{ $s['suffix'] }}</dd>
-                    <dt class="mt-3 text-sm text-ink/65">{{ $s['label'] }}</dt>
+                    <dd class="font-display text-5xl text-forest-900 sm:text-6xl"><span data-count="{{ $s->value }}">{{ $s->value }}</span>{{ $s->suffix }}</dd>
+                    <dt class="mt-3 text-sm text-ink/65">{{ $s->label }}</dt>
                 </div>
             @endforeach
         </dl>
@@ -61,10 +61,10 @@
     <div class="container-x">
         <x-heading eyebrow="Leadership" title="The people behind the harvest" text="Placeholder profiles — names and roles to be confirmed." />
         <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            @foreach(config('agroharvest.team') as $i => $m)
+            @foreach($team as $i => $m)
                 <figure class="reveal" style="--d:{{ $i * 100 }}ms">
-                    <div class="img-zoom aspect-[3/4] overflow-hidden rounded-2xl"><x-img :name="$m['image']" :alt="$m['role'].' (placeholder photo)'" sizes="25vw" /></div>
-                    <figcaption class="mt-4"><p class="font-display text-xl text-forest-900">{{ $m['name'] }}</p><p class="text-sm text-ink/60">{{ $m['role'] }}</p></figcaption>
+                    <div class="img-zoom aspect-[3/4] overflow-hidden rounded-2xl"><x-img :name="$m->image" :alt="$m->role.' (placeholder photo)'" sizes="25vw" /></div>
+                    <figcaption class="mt-4"><p class="font-display text-xl text-forest-900">{{ $m->name }}</p><p class="text-sm text-ink/60">{{ $m->role }}</p></figcaption>
                 </figure>
             @endforeach
         </div>

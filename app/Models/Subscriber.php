@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['email'])]
 class Subscriber extends Model
 {
+    use \App\Models\Concerns\Trackable;
+
 }

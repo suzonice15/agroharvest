@@ -4,13 +4,14 @@
 @section('hero', 'dark')
 
 @section('content')
-@php $heroSlides = [['slider1', 'A farmer holding a basin of golden corn cobs, seen from above'], ['slider2', 'A woman tossing corn cobs from a huge harvest pile under a blue sky'], ['slider3', 'A farmer inspecting tall green maize in his field']]; @endphp
 
 {{-- HERO --}}
 <section class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-forest-950 text-white" aria-labelledby="hero-title">
-    @foreach($heroSlides as $i => [$img, $alt])
-        <div class="hero-slide absolute inset-0 -z-20 {{ $i === 0 ? 'is-active' : '' }}"><img src="{{ asset('images/slider/'.$img.'-lg.jpg') }}" alt="{{ $alt }}" class="h-full w-full object-cover" @if($i === 0) fetchpriority="high" @else loading="lazy" @endif></div>
-    @endforeach
+    @forelse($slides as $i => $slide)
+        <div class="hero-slide absolute inset-0 -z-20 {{ $i === 0 ? 'is-active' : '' }}"><x-img :name="$slide->image" :alt="$slide->alt" :eager="$i === 0" sizes="100vw" /></div>
+    @empty
+        <div class="hero-slide is-active absolute inset-0 -z-20"><x-img name="sunset-wheat" alt="Golden wheat field at sunset" eager sizes="100vw" /></div>
+    @endforelse
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/95 via-forest-950/65 to-forest-950/55"></div>
 
     <div class="container-x pb-20 pt-40 sm:pb-28">
@@ -21,11 +22,13 @@
             <a href="{{ route('about') }}" class="btn btn-primary">Discover Agro Harvest</a>
             <a href="{{ route('products.index') }}" class="btn btn-outline">Explore Our Products</a>
         </div>
+        @if($slides->count() > 1)
         <div class="mt-14 flex gap-2" role="group" aria-label="Hero images">
-            @foreach($heroSlides as $i => [$img, $alt])
+            @foreach($slides as $i => $slide)
                 <button type="button" data-hero-dot aria-label="Show image {{ $i + 1 }}" aria-current="{{ $i === 0 ? 'true' : 'false' }}" class="h-1 w-10 cursor-pointer rounded-full bg-white/30 transition aria-[current=true]:w-16 aria-[current=true]:bg-leaf-400"></button>
             @endforeach
         </div>
+        @endif
     </div>
 </section>
 

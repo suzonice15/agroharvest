@@ -151,3 +151,95 @@ $$('[data-copy]').forEach((b) =>
         setTimeout(() => (b.textContent = old), 1800);
     }),
 );
+
+/* ---------- Admin ---------- */
+const sidebar = document.getElementById('admin-sidebar');
+const backdrop = document.getElementById('admin-backdrop');
+const setSidebar = (open) => {
+    sidebar?.classList.toggle('-translate-x-full', !open);
+    backdrop?.classList.toggle('hidden', !open);
+    document.body.classList.toggle('overflow-hidden', open && window.innerWidth < 1024);
+};
+document.querySelector('[data-sidebar-toggle]')?.addEventListener('click', () => setSidebar(sidebar.classList.contains('-translate-x-full')));
+backdrop?.addEventListener('click', () => setSidebar(false));
+
+// Image picker: live preview + size check against the recommended minimum
+$$('[data-image-picker]').forEach((box) => {
+    const img = box.querySelector('[data-preview]');
+    const select = box.querySelector('[data-select]');
+    const file = box.querySelector('[data-file]');
+    const note = box.querySelector('[data-size-note]');
+    const [minW, minH] = (box.dataset.min || '0x0').split('x').map(Number);
+    const show = (url, check) => {
+        img.src = url;
+        img.classList.remove('hidden');
+        if (check && note && minW) {
+            const probe = new Image();
+            probe.onload = () => {
+                const ok = probe.naturalWidth >= minW && probe.naturalHeight >= minH;
+                note.textContent = `Your image: ${probe.naturalWidth} × ${probe.naturalHeight} px — ${ok ? 'size is fine.' : 'smaller than recommended, it may look blurry.'}`;
+                note.className = `mt-1.5 text-xs font-medium ${ok ? 'text-leaf-600' : 'text-amber-600'}`;
+            };
+            probe.src = url;
+        }
+    };
+    select?.addEventListener('change', () => {
+        const url = select.selectedOptions[0]?.dataset.url;
+        if (url) show(url, false);
+    });
+    file?.addEventListener('change', () => {
+        if (file.files[0]) show(URL.createObjectURL(file.files[0]), true);
+    });
+});
+
+// Permission matrix: "all" toggle per row
+$$('[data-perm-row]').forEach((row) => {
+    const boxes = [...row.querySelectorAll('input[data-verb]')];
+    const all = row.querySelector('[data-perm-all]');
+    const view = boxes.find((b) => b.dataset.verb === 'view');
+    all?.addEventListener('change', () => boxes.forEach((b) => (b.checked = all.checked)));
+    boxes.forEach((b) => b.addEventListener('change', () => {
+        if (b.dataset.verb !== 'view' && b.checked && view) view.checked = true;
+        if (b.dataset.verb === 'view' && !b.checked) boxes.forEach((x) => (x.checked = false));
+        if (all) all.checked = boxes.every((x) => x.checked);
+    }));
+});
+
+// SweetAlert-style confirmation dialog for forms with data-confirm
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const confirmDialog = ({ title, text, ok, danger }) => new Promise((resolve) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'swal-backdrop';
+    wrap.innerHTML = `<div class="swal" role="alertdialog" aria-modal="true" aria-labelledby="swal-t">
+        <div class="swal-icon ${danger ? 'swal-danger' : 'swal-ok'}">${danger ? '!' : '?'}</div>
+        <h3 id="swal-t">${esc(title)}</h3><p>${esc(text)}</p>
+        <div class="swal-actions"><button type="button" data-no class="btn btn-outline-dark !py-2.5">Cancel</button>
+        <button type="button" data-yes class="btn ${danger ? 'swal-btn-danger' : 'btn-dark'} !py-2.5">${esc(ok)}</button></div></div>`;
+    document.body.appendChild(wrap);
+    const close = (v) => { wrap.remove(); document.removeEventListener('keydown', onKey); resolve(v); };
+    const onKey = (e) => e.key === 'Escape' && close(false);
+    document.addEventListener('keydown', onKey);
+    wrap.addEventListener('click', (e) => e.target === wrap && close(false));
+    wrap.querySelector('[data-no]').addEventListener('click', () => close(false));
+    wrap.querySelector('[data-yes]').addEventListener('click', () => close(true));
+    wrap.querySelector('[data-no]').focus();
+});
+document.addEventListener('submit', async (e) => {
+    const form = e.target.closest('form[data-confirm]');
+    if (!form || form.dataset.confirmed) return;
+    e.preventDefault();
+    const yes = await confirmDialog({
+        title: form.dataset.confirmTitle || 'Are you sure?',
+        text: form.dataset.confirm,
+        ok: form.dataset.confirmOk || 'Yes, delete it',
+        danger: form.dataset.confirmType !== 'safe',
+    });
+    if (yes) { form.dataset.confirmed = '1'; form.submit(); }
+});
+
+// Toast messages from the server
+$$('[data-toast]').forEach((t, i) => {
+    setTimeout(() => t.classList.add('toast-in'), 100 + i * 150);
+    setTimeout(() => t.classList.remove('toast-in'), 6000 + i * 150);
+    t.querySelector('button')?.addEventListener('click', () => t.classList.remove('toast-in'));
+});

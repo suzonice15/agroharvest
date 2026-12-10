@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContentItem;
 use App\Models\JobOpening;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +19,7 @@ class CareerController extends Controller
             'jobs' => $department ? $all->where('department', $department)->values() : $all,
             'departments' => $all->pluck('department')->unique()->values(),
             'department' => $department,
+            'culture' => ContentItem::group('culture')->get(),
         ]);
     }
 

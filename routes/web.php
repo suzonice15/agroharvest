@@ -7,6 +7,7 @@ use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StoryController;
+use App\Http\Controllers\Admin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -31,3 +32,36 @@ Route::post('/careers/{job}/apply', [CareerController::class, 'apply'])->name('c
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:6,1');
 Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsletter.store')->middleware('throttle:6,1');
+
+/* ---------- Admin panel ---------- */
+Route::get('/login', fn () => redirect()->route('admin.login'))->name('login');
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('login', [Admin\AuthController::class, 'show'])->name('login');
+    Route::post('login', [Admin\AuthController::class, 'login'])->middleware('throttle:8,1')->name('login.attempt');
+
+    Route::middleware('auth')->group(function () {
+        Route::post('logout', [Admin\AuthController::class, 'logout'])->name('logout');
+        Route::get('/', Admin\DashboardController::class)->name('dashboard');
+
+        Route::get('settings', [Admin\SettingsController::class, 'edit'])->name('settings');
+        Route::put('settings', [Admin\SettingsController::class, 'update'])->name('settings.update');
+        Route::get('visitors', [Admin\VisitorController::class, 'index'])->name('visitors');
+        Route::get('guide', [Admin\GuideController::class, 'index'])->name('guide');
+        Route::get('account', [Admin\AccountController::class, 'edit'])->name('account');
+        Route::put('account', [Admin\AccountController::class, 'update'])->name('account.update');
+        Route::get('applications/{id}/resume', [Admin\ResourceController::class, 'resume'])->name('applications.resume');
+
+        Route::controller(Admin\ResourceController::class)->prefix('{resource}')->group(function () {
+            Route::get('/', 'index')->name('resource.index');
+            Route::get('export', 'export')->name('resource.export');
+            Route::get('create', 'create')->name('resource.create');
+            Route::post('/', 'store')->name('resource.store');
+            Route::get('{id}', 'show')->name('resource.show')->whereNumber('id');
+            Route::get('{id}/edit', 'edit')->name('resource.edit')->whereNumber('id');
+            Route::put('{id}', 'update')->name('resource.update')->whereNumber('id');
+            Route::post('{id}/restore', 'restore')->name('resource.restore')->whereNumber('id');
+            Route::delete('{id}', 'destroy')->name('resource.destroy')->whereNumber('id');
+        });
+    });
+});

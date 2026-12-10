@@ -2,11 +2,17 @@
 
 namespace Database\Seeders;
 
+use App\Models\ContentItem;
 use App\Models\JobOpening;
 use App\Models\NewsArticle;
 use App\Models\Product;
+use App\Models\Slide;
+use App\Models\Stat;
 use App\Models\Story;
+use App\Models\TeamMember;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
@@ -91,6 +97,76 @@ class DatabaseSeeder extends Seeder
                 'requirements' => ['Relevant education or equivalent experience', 'Strong communication skills', 'Passion for agriculture and sustainability', 'Willingness to travel to field sites when required'],
                 'is_open' => true, 'posted_at' => now()->subDays(Str::length($slug) % 20 + 3),
             ]);
+        }
+
+        $this->seedSiteContent();
+        $this->seedAdmin();
+    }
+
+    /** Only fills empty tables, so admin edits are never overwritten. */
+    private function seedSiteContent(): void
+    {
+        if (! Slide::exists()) {
+            foreach ([['slider/slider1-lg.jpg', 'A farmer holding a basin of golden corn cobs, seen from above'], ['slider/slider2-lg.jpg', 'A woman tossing corn cobs from a huge harvest pile under a blue sky'], ['slider/slider3-lg.jpg', 'A farmer inspecting tall green maize in his field']] as $i => [$img, $alt]) {
+                Slide::create(['image' => $img, 'alt' => $alt, 'sort' => $i, 'is_active' => true]);
+            }
+        }
+        if (! Stat::exists()) {
+            foreach (config('agroharvest.stats') as $i => $s) {
+                Stat::create(['value' => $s['value'], 'suffix' => $s['suffix'], 'label' => $s['label'], 'sort' => $i]);
+            }
+        }
+        if (! TeamMember::exists()) {
+            foreach (config('agroharvest.team') as $i => $m) {
+                TeamMember::create($m + ['sort' => $i]);
+            }
+        }
+        if (! ContentItem::exists()) {
+            foreach (config('agroharvest.values') as $i => $v) {
+                ContentItem::create(['group' => 'value', 'sort' => $i] + $v);
+            }
+            foreach (config('agroharvest.culture') as $i => $v) {
+                ContentItem::create(['group' => 'culture', 'sort' => $i] + $v);
+            }
+            foreach (config('agroharvest.sustainability.pillars') as $i => $v) {
+                ContentItem::create(['group' => 'pillar', 'sort' => $i, 'title' => $v['title'], 'text' => $v['text'], 'image' => $v['image']]);
+            }
+            foreach (config('agroharvest.sustainability.goals') as $i => $v) {
+                ContentItem::create(['group' => 'goal', 'sort' => $i] + $v);
+            }
+        }
+    }
+
+    /** Admin login comes from .env (ADMIN_EMAIL / ADMIN_PASSWORD) — never hard-code credentials. */
+    private function seedAccess(): void
+    {
+        // dropdown lists (editable in the admin) start from the defaults in config
+        foreach (\App\Models\Option::GROUPS as $group => [$configKey]) {
+            if (! \App\Models\Option::where('group', $group)->exists()) {
+                $i = 0;
+                foreach (config("agroharvest.{$configKey}") as $key => $label) {
+                    \App\Models\Option::create(['group' => $group, 'key' => $key, 'label' => $label, 'sort' => $i++, 'is_active' => true]);
+                }
+            }
+        }
+
+        \App\Models\Role::firstOrCreate(['slug' => 'admin'], ['name' => 'Administrator', 'description' => 'Full access to everything, including users and roles.']);
+        $content = ['stories', 'news', 'products', 'jobs', 'slides', 'stats', 'team', 'values', 'pillars', 'goals', 'culture'];
+        \App\Models\Role::firstOrCreate(['slug' => 'editor'], [
+            'name' => 'Content editor',
+            'description' => 'Writes and edits website content. Cannot manage users, settings or delete messages.',
+            'permissions' => collect($content)->mapWithKeys(fn ($k) => [$k => ['view', 'create', 'edit', 'delete']])->all()
+                + ['messages' => ['view'], 'applications' => ['view']],
+        ]);
+    }
+
+    private function seedAdmin(): void
+    {
+        $this->seedAccess();
+        $email = env('ADMIN_EMAIL');
+        $password = env('ADMIN_PASSWORD');
+        if ($email && $password) {
+            User::updateOrCreate(['email' => $email], ['name' => 'Administrator', 'password' => Hash::make($password), 'role_id' => \App\Models\Role::where('slug', 'admin')->value('id'), 'is_active' => true]);
         }
     }
 }

@@ -94,4 +94,11 @@ return [
         'event' => 'Events',
         'update' => 'Company Updates',
     ],
+
+    'job_types' => [
+        'Full-time' => 'Full-time',
+        'Part-time' => 'Part-time',
+        'Contract' => 'Contract',
+        'Internship' => 'Internship',
+    ],
 ];

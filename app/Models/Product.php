@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['slug', 'name', 'category', 'summary', 'description', 'features', 'image', 'is_featured', 'sort'])]
 class Product extends Model
 {
+    use \App\Models\Concerns\Trackable;
+
     protected function casts(): array
     {
         return ['features' => 'array', 'is_featured' => 'boolean'];
