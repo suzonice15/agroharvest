@@ -37,7 +37,7 @@ return [
             'fields' => [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:200'],
                 ['name' => 'slug', 'label' => 'URL slug', 'type' => 'text', 'rules' => 'nullable|alpha_dash|max:200', 'help' => 'Leave empty to generate from the title.'],
-                ['name' => 'category', 'label' => 'Category', 'type' => 'select', 'options' => 'config:agroharvest.story_categories', 'rules' => 'required'],
+                ['name' => 'category', 'label' => 'Category', 'type' => 'select', 'options' => 'config:agroharvest.story_categories', 'quick_add' => 'story_categories', 'rules' => 'required'],
                 ['name' => 'excerpt', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
                 ['name' => 'body', 'label' => 'Story content', 'type' => 'richtext', 'rules' => 'required|string'],
                 ['name' => 'image', 'label' => 'Cover image', 'type' => 'image', 'rules' => 'required', 'size' => '1600 × 1000 px (landscape, 16:10)', 'min' => [1200, 750]],
@@ -55,7 +55,7 @@ return [
             'fields' => [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:200'],
                 ['name' => 'slug', 'label' => 'URL slug', 'type' => 'text', 'rules' => 'nullable|alpha_dash|max:200', 'help' => 'Leave empty to generate from the title.'],
-                ['name' => 'category', 'label' => 'Type', 'type' => 'select', 'options' => 'config:agroharvest.news_categories', 'rules' => 'required'],
+                ['name' => 'category', 'label' => 'Type', 'type' => 'select', 'options' => 'config:agroharvest.news_categories', 'quick_add' => 'news_categories', 'rules' => 'required'],
                 ['name' => 'excerpt', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
                 ['name' => 'body', 'label' => 'Article content', 'type' => 'richtext', 'rules' => 'required|string'],
                 ['name' => 'image', 'label' => 'Cover image', 'type' => 'image', 'rules' => 'required', 'size' => '1600 × 1000 px (landscape, 16:10)', 'min' => [1200, 750]],
@@ -70,7 +70,7 @@ return [
             'fields' => [
                 ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'rules' => 'required|string|max:200'],
                 ['name' => 'slug', 'label' => 'URL slug', 'type' => 'text', 'rules' => 'nullable|alpha_dash|max:200', 'help' => 'Leave empty to generate from the name.'],
-                ['name' => 'category', 'label' => 'Category', 'type' => 'select', 'options' => 'config:agroharvest.product_categories', 'rules' => 'required'],
+                ['name' => 'category', 'label' => 'Category', 'type' => 'select', 'options' => 'config:agroharvest.product_categories', 'quick_add' => 'product_categories', 'rules' => 'required'],
                 ['name' => 'summary', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
                 ['name' => 'description', 'label' => 'Full description', 'type' => 'richtext', 'rules' => 'required|string'],
                 ['name' => 'features', 'label' => 'Key benefits', 'type' => 'lines', 'rules' => 'nullable|string', 'help' => 'One benefit per line.'],
@@ -89,7 +89,7 @@ return [
                 ['name' => 'slug', 'label' => 'URL slug', 'type' => 'text', 'rules' => 'nullable|alpha_dash|max:200', 'help' => 'Leave empty to generate from the title.'],
                 ['name' => 'department', 'label' => 'Department', 'type' => 'text', 'rules' => 'required|string|max:60'],
                 ['name' => 'location', 'label' => 'Location', 'type' => 'text', 'rules' => 'required|string|max:80'],
-                ['name' => 'type', 'label' => 'Employment type', 'type' => 'select', 'options' => 'config:agroharvest.job_types', 'rules' => 'required'],
+                ['name' => 'type', 'label' => 'Employment type', 'type' => 'select', 'options' => 'config:agroharvest.job_types', 'quick_add' => 'job_types', 'rules' => 'required'],
                 ['name' => 'summary', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
                 ['name' => 'responsibilities', 'label' => 'Responsibilities', 'type' => 'lines', 'rules' => 'required|string', 'help' => 'One item per line.'],
                 ['name' => 'requirements', 'label' => 'Requirements', 'type' => 'lines', 'rules' => 'required|string', 'help' => 'One item per line.'],

@@ -250,6 +250,8 @@ class AdminTest extends TestCase
         $this->get('/seed?token=wrong')->assertNotFound();
         $this->get('/migrate?token=secret-123')->assertOk()->assertSee('migrate finished');
         $this->get('/seed?token=secret-123')->assertOk()->assertSee('db:seed finished');
+        $this->get('/clear')->assertNotFound();
+        $this->get('/clear?token=secret-123')->assertOk()->assertSee('optimize:clear finished');
     }
 
     public function test_cached_public_pages_render_on_repeat_requests(): void
@@ -282,5 +284,30 @@ class AdminTest extends TestCase
 
         config(['agroharvest.seo.analytics_id' => 'G-TEST12345', 'agroharvest.seo.verification' => 'abc123']);
         $this->get('/')->assertSee('googletagmanager.com/gtag/js?id=G-TEST12345', false)->assertSee('google-site-verification', false);
+    }
+
+    public function test_duplicate_slugs_get_a_number_and_quick_add_works(): void
+    {
+        $this->actingAs($this->admin());
+        $p = ['title' => 'Same Title', 'slug' => '', 'category' => 'featured', 'excerpt' => 'e', 'body' => 'b', 'image' => 'crop-rows', 'author' => 'a', 'read_time' => '1', 'published_at' => '2026-01-01'];
+        $this->post('/admin/stories', $p);
+        $this->post('/admin/stories', $p);
+        $this->post('/admin/stories', $p);
+        $this->assertSame(['same-title', 'same-title-1', 'same-title-2'], Story::orderBy('id')->pluck('slug')->all());
+        // typing an existing slug by hand is also made unique
+        $this->post('/admin/stories', ['title' => 'Other', 'slug' => 'same-title'] + $p);
+        $this->assertTrue(Story::where('slug', 'same-title-3')->exists());
+
+        // "+" button next to the category dropdown
+        $this->postJson('/admin/story_categories/quick-add', ['label' => 'Field Days'])->assertOk()->assertJson(['key' => 'field-days', 'label' => 'Field Days']);
+        $this->postJson('/admin/story_categories/quick-add', ['label' => 'field days'])->assertStatus(422)->assertJsonValidationErrors('label');
+        $this->postJson('/admin/story_categories/quick-add', [])->assertStatus(422);
+        $this->postJson('/admin/stories/quick-add', ['label' => 'x'])->assertNotFound();
+        $this->get('/admin/stories/create')->assertSee('data-quick-add', false)->assertSee('data-editor', false);
+
+        // a role without create permission on the list cannot add
+        $role = Role::create(['name' => 'R', 'slug' => 'r', 'permissions' => ['stories' => ['view', 'create']]]);
+        $this->actingAs(User::factory()->create(['role_id' => $role->id]));
+        $this->postJson('/admin/story_categories/quick-add', ['label' => 'Nope'])->assertForbidden();
     }
 }

@@ -243,3 +243,90 @@ $$('[data-toast]').forEach((t, i) => {
     setTimeout(() => t.classList.remove('toast-in'), 6000 + i * 150);
     t.querySelector('button')?.addEventListener('click', () => t.classList.remove('toast-in'));
 });
+
+// Rich text editor (toolbar + contenteditable, saved as HTML in the hidden textarea)
+try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) { /* older browsers */ }
+$$('[data-editor]').forEach((box) => {
+    const area = box.querySelector('[data-editor-area]');
+    const field = box.querySelector('textarea');
+    const sync = () => {
+        const empty = !area.textContent.trim() && !area.querySelector('img');
+        field.value = empty ? '' : area.innerHTML;
+    };
+    const run = (cmd) => {
+        area.focus();
+        switch (cmd) {
+            case 'bold': document.execCommand('bold'); break;
+            case 'italic': document.execCommand('italic'); break;
+            case 'h2': document.execCommand('formatBlock', false, document.queryCommandValue('formatBlock').toLowerCase() === 'h2' ? 'p' : 'h2'); break;
+            case 'h3': document.execCommand('formatBlock', false, document.queryCommandValue('formatBlock').toLowerCase() === 'h3' ? 'p' : 'h3'); break;
+            case 'ul': document.execCommand('insertUnorderedList'); break;
+            case 'ol': document.execCommand('insertOrderedList'); break;
+            case 'quote': document.execCommand('formatBlock', false, document.queryCommandValue('formatBlock').toLowerCase() === 'blockquote' ? 'p' : 'blockquote'); break;
+            case 'link': {
+                const url = window.prompt('Link address (https://…). Leave empty to remove the link.', 'https://');
+                if (url && /^(https?:\/\/|mailto:|\/)/i.test(url.trim())) document.execCommand('createLink', false, url.trim());
+                else if (url === '') document.execCommand('unlink');
+                break;
+            }
+            case 'clear': document.execCommand('removeFormat'); document.execCommand('formatBlock', false, 'p'); break;
+        }
+        sync();
+    };
+    box.querySelectorAll('[data-cmd]').forEach((b) => {
+        b.addEventListener('mousedown', (e) => e.preventDefault()); // keep the text selection
+        b.addEventListener('click', () => run(b.dataset.cmd));
+    });
+    area.addEventListener('input', sync);
+    area.addEventListener('blur', sync);
+    area.addEventListener('paste', (e) => { // paste as plain text so no messy formatting sneaks in
+        e.preventDefault();
+        document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+    });
+    box.closest('form')?.addEventListener('submit', sync, true);
+});
+
+// "+" next to a dropdown: add a new choice in a small dialog, without leaving the form
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-quick-add]');
+    if (!btn) return;
+    const select = btn.closest('div.flex')?.querySelector('select');
+    const wrap = document.createElement('div');
+    wrap.className = 'swal-backdrop';
+    wrap.innerHTML = `<form class="swal !text-left" role="dialog" aria-modal="true" aria-labelledby="qa-t" novalidate>
+        <h3 id="qa-t" class="!text-center">${esc(btn.dataset.quickTitle)}</h3>
+        <label for="qa-input" class="mb-1.5 block text-sm font-semibold text-forest-900">Name</label>
+        <input id="qa-input" class="field" maxlength="80" autocomplete="off" placeholder="Type the new name">
+        <p data-qa-error class="field-error" hidden></p>
+        <div class="swal-actions mt-6"><button type="button" data-no class="btn btn-outline-dark !py-2.5">Cancel</button><button type="submit" class="btn btn-dark !py-2.5">Add &amp; select</button></div></form>`;
+    document.body.appendChild(wrap);
+    const input = wrap.querySelector('#qa-input');
+    const err = wrap.querySelector('[data-qa-error]');
+    const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = (ev) => ev.key === 'Escape' && close();
+    document.addEventListener('keydown', onKey);
+    wrap.addEventListener('click', (ev) => ev.target === wrap && close());
+    wrap.querySelector('[data-no]').addEventListener('click', close);
+    input.focus();
+    wrap.querySelector('form').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const label = input.value.trim();
+        if (!label) { err.textContent = 'Please type a name.'; err.hidden = false; return; }
+        const submit = wrap.querySelector('[type=submit]');
+        submit.disabled = true;
+        try {
+            const res = await fetch(btn.dataset.quickAdd, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content },
+                body: JSON.stringify({ label }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.errors?.label?.[0] || data.message || 'Could not add it.');
+            select.add(new Option(data.label, data.key, true, true));
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            close();
+        } catch (x) {
+            err.textContent = x.message; err.hidden = false; submit.disabled = false;
+        }
+    });
+});

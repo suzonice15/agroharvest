@@ -15,14 +15,32 @@
         </label>
     @else
         <label for="{{ $n }}" class="mb-1.5 block text-sm font-semibold text-forest-900">{{ $field['label'] }}@if($req)<span class="text-red-600"> *</span>@endif</label>
-        @if($t === 'textarea' || $t === 'richtext' || $t === 'lines')
+        @if($t === 'richtext')
+            @php $html = trim((string) $value) === '' ? '' : \App\Support\Html::clean((string) $value); @endphp
+            <div data-editor class="overflow-hidden rounded-lg border border-sand-400/70 bg-white focus-within:border-leaf-500 focus-within:ring-2 focus-within:ring-leaf-500/30">
+                <div class="flex flex-wrap items-center gap-1 border-b border-mist-200 bg-mist-50 p-1.5" role="toolbar" aria-label="Text formatting">
+                    @foreach([['bold', 'B', 'Bold', 'font-bold'], ['italic', 'I', 'Italic', 'italic'], ['h2', 'H2', 'Heading', 'text-xs font-bold'], ['h3', 'H3', 'Sub-heading', 'text-xs font-bold'], ['ul', '• List', 'Bulleted list', 'text-xs'], ['ol', '1. List', 'Numbered list', 'text-xs'], ['quote', '“ ”', 'Quote', ''], ['link', 'Link', 'Add link', 'text-xs underline'], ['clear', 'Clear', 'Remove formatting', 'text-xs']] as [$cmd, $lbl, $tip, $cls])
+                        <button type="button" data-cmd="{{ $cmd }}" title="{{ $tip }}" aria-label="{{ $tip }}" class="min-w-9 cursor-pointer rounded-md px-2.5 py-1.5 text-sm text-forest-900 hover:bg-white hover:shadow-sm {{ $cls }}">{{ $lbl }}</button>
+                    @endforeach
+                </div>
+                <div data-editor-area contenteditable="true" role="textbox" aria-multiline="true" aria-label="{{ $field['label'] }}" class="editor-area">{!! $html !!}</div>
+                <textarea id="{{ $n }}" name="{{ $n }}" hidden data-rules="{{ $client }}">{{ $html }}</textarea>
+            </div>
+            <p class="mt-1.5 text-xs text-ink/55">Type like in a word processor. Select text, then use the buttons above for bold, headings, lists and links.</p>
+        @elseif($t === 'textarea' || $t === 'lines')
             <textarea id="{{ $n }}" name="{{ $n }}" rows="{{ $field['rows'] ?? ($t === 'richtext' ? 14 : 5) }}" data-rules="{{ $client }}" class="field @if($t === 'richtext') font-mono text-[13px] @endif" aria-invalid="{{ $invalid ? 'true' : 'false' }}">{{ $value }}</textarea>
             @if($t === 'richtext')<p class="mt-1.5 text-xs text-ink/55">Write plain text — a blank line starts a new paragraph, and a line starting with <code>## </code> becomes a heading. Basic HTML (&lt;p&gt;, &lt;h2&gt;, &lt;ul&gt;, &lt;strong&gt;, &lt;a&gt;) also works.</p>@endif
         @elseif($t === 'select')
-            <select id="{{ $n }}" name="{{ $n }}" data-rules="{{ $client }}" class="field" aria-invalid="{{ $invalid ? 'true' : 'false' }}">
-                <option value="">Select…</option>
-                @foreach($opts as $k => $label)<option value="{{ $k }}" @selected((string) $value === (string) $k)>{{ $label }}</option>@endforeach
-            </select>
+            @php $quick = ! empty($field['quick_add']) && auth()->user()->allows($field['quick_add'], 'create'); @endphp
+            <div class="flex gap-2">
+                <select id="{{ $n }}" name="{{ $n }}" data-rules="{{ $client }}" class="field" aria-invalid="{{ $invalid ? 'true' : 'false' }}">
+                    <option value="">Select…</option>
+                    @foreach($opts as $k => $label)<option value="{{ $k }}" @selected((string) $value === (string) $k)>{{ $label }}</option>@endforeach
+                </select>
+                @if($quick)
+                    <button type="button" data-quick-add="{{ route('admin.resource.quick', $field['quick_add']) }}" data-quick-title="Add new {{ strtolower($field['label']) }}" title="Add a new {{ strtolower($field['label']) }}" aria-label="Add a new {{ strtolower($field['label']) }}" class="grid h-[46px] w-12 shrink-0 cursor-pointer place-items-center rounded-lg bg-forest-900 text-gold-400 transition hover:bg-forest-700"><x-admin.icon name="plus" class="h-5 w-5" /></button>
+                @endif
+            </div>
         @elseif($t === 'password')
             <input id="{{ $n }}" name="{{ $n }}" type="password" autocomplete="new-password" data-rules="{{ $value === '__new' ? 'required' : '' }}" class="field" aria-invalid="{{ $invalid ? 'true' : 'false' }}">
         @elseif($t === 'permissions')

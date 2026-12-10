@@ -12,7 +12,7 @@ class SeoController extends Controller
 {
     public function robots()
     {
-        $lines = ['User-agent: *', 'Disallow: /admin', 'Disallow: /login', 'Disallow: /migrate', 'Disallow: /seed', 'Disallow: /careers/*/apply', 'Allow: /', '', 'Sitemap: '.url('/sitemap.xml')];
+        $lines = ['User-agent: *', 'Disallow: /admin', 'Disallow: /login', 'Disallow: /migrate', 'Disallow: /seed', 'Disallow: /clear', 'Disallow: /careers/*/apply', 'Allow: /', '', 'Sitemap: '.url('/sitemap.xml')];
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }

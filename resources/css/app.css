@@ -66,6 +66,12 @@
     .field-error { @apply mt-1.5 text-xs text-red-600; }
     .prose-ah p { @apply mb-5 text-lg leading-relaxed text-ink/80; }
     .prose-ah h2 { @apply mt-12 mb-4 text-3xl; }
+    .prose-ah h3 { @apply mt-8 mb-3 text-2xl; }
+    .prose-ah ul { @apply mb-5 list-disc space-y-2 pl-6 text-lg leading-relaxed text-ink/80; }
+    .prose-ah ol { @apply mb-5 list-decimal space-y-2 pl-6 text-lg leading-relaxed text-ink/80; }
+    .prose-ah blockquote { @apply my-8 border-l-4 border-leaf-500 pl-6 font-display text-2xl leading-snug text-forest-900; }
+    .prose-ah a { @apply text-leaf-600 underline underline-offset-2 hover:text-forest-700; }
+    .prose-ah strong { @apply font-semibold text-ink; }
 }
 
 /* ---------- Motion ---------- */
@@ -121,3 +127,14 @@
 }
 @keyframes swal-fade { from { opacity: 0; } }
 @keyframes swal-pop { from { opacity: 0; transform: scale(.9) translateY(10px); } }
+
+@layer components {
+    .editor-area { @apply min-h-64 max-h-[32rem] overflow-y-auto px-4 py-3 text-[15px] leading-relaxed text-ink/90 outline-none; }
+    .editor-area p { @apply mb-3; }
+    .editor-area h2 { @apply mt-5 mb-2 font-display text-2xl font-bold text-forest-900; }
+    .editor-area h3 { @apply mt-4 mb-2 font-display text-xl font-bold text-forest-900; }
+    .editor-area ul { @apply mb-3 list-disc pl-6; }
+    .editor-area ol { @apply mb-3 list-decimal pl-6; }
+    .editor-area blockquote { @apply mb-3 border-l-4 border-leaf-500 pl-4 text-ink/70; }
+    .editor-area a { @apply text-forest-700 underline; }
+}

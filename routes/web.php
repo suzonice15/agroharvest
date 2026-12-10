@@ -38,9 +38,10 @@ Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsle
 Route::get('/robots.txt', [SeoController::class, 'robots']);
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
 
-/* ---------- Install helpers: /migrate?token=...  and  /seed?token=...  (need SETUP_TOKEN in .env) ---------- */
+/* ---------- Install helpers: /migrate  /seed  /clear  (all need ?token=...  (need SETUP_TOKEN in .env) ---------- */
 Route::get('/migrate', [SetupController::class, 'migrate'])->middleware('throttle:10,1');
 Route::get('/seed', [SetupController::class, 'seed'])->middleware('throttle:10,1');
+Route::get('/clear', [SetupController::class, 'clear'])->middleware('throttle:10,1');
 
 /* ---------- Admin panel ---------- */
 Route::get('/login', fn () => redirect()->route('admin.login'))->name('login');
@@ -71,6 +72,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('{id}', 'show')->name('resource.show')->whereNumber('id');
             Route::get('{id}/edit', 'edit')->name('resource.edit')->whereNumber('id');
             Route::put('{id}', 'update')->name('resource.update')->whereNumber('id');
+            Route::post('quick-add', 'quick')->name('resource.quick');
             Route::post('{id}/restore', 'restore')->name('resource.restore')->whereNumber('id');
             Route::delete('{id}', 'destroy')->name('resource.destroy')->whereNumber('id');
         });

@@ -145,6 +145,25 @@ class ResourceController extends Controller
         return redirect()->route('admin.resource.index', $resource)->with('status', "{$def['singular']} moved to trash. You can restore it from the Trash tab.");
     }
 
+    /** "+" button next to a dropdown: add a new choice without leaving the form. */
+    public function quick(Request $request, string $resource)
+    {
+        $def = $this->def($resource);
+        abort_unless($def['model'] === \App\Models\Option::class, 404);
+        $this->can($def, 'create');
+        $label = trim($request->validate(['label' => ['required', 'string', 'max:80']])['label']);
+
+        $exists = \App\Models\Option::where('group', $def['group'])->whereRaw('LOWER(label) = ?', [mb_strtolower($label)])->exists();
+        if ($exists) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['label' => "\"{$label}\" already exists in this list."]);
+        }
+        $option = new \App\Models\Option;
+        $option->forceFill(['group' => $def['group'], 'label' => $label, 'sort' => (int) \App\Models\Option::where('group', $def['group'])->max('sort') + 1, 'is_active' => true]);
+        $option->forceFill($option->adminDefaults(['label' => $label]))->save();
+
+        return response()->json(['key' => $option->key, 'label' => $option->label]);
+    }
+
     public function restore(string $resource, $id): RedirectResponse
     {
         $def = $this->def($resource);
@@ -283,7 +302,7 @@ class ResourceController extends Controller
     {
         $slug = Str::slug($base) ?: 'item';
         $candidate = $slug;
-        $i = 2;
+        $i = 1; // same slug already used => my-title-1, my-title-2 …
         while ($modelClass::withTrashed()->where('slug', $candidate)->when($current->exists, fn ($q) => $q->where('id', '!=', $current->id))->exists()) {
             $candidate = $slug.'-'.$i++;
         }
