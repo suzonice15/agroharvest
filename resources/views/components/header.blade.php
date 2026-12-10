@@ -1,29 +1,31 @@
 @props(['transparent' => false])
 @php
     $nav = [
-        ['label' => 'About Agro Harvest', 'route' => 'about', 'match' => 'about', 'children' => [
-            'Who We Are' => route('about'),
+        ['label' => 'Who We Are', 'route' => 'about', 'match' => 'about', 'children' => [
+            'About Agro Harvest' => route('about'),
             'Mission & Vision' => route('about').'#mission',
             'Our Values' => route('about').'#values',
             'Leadership' => route('about').'#leadership',
             'Our Impact' => route('about').'#impact',
         ]],
-        ['label' => 'Our Stories', 'route' => 'stories.index', 'match' => 'stories.*', 'children' => collect(config('agroharvest.story_categories'))
-            ->mapWithKeys(fn ($l, $k) => [$l => route('stories.index', ['category' => $k])])->prepend(route('stories.index'), 'All Stories')->all()],
-        ['label' => 'Products and Services', 'route' => 'products.index', 'match' => 'products.*', 'children' => collect(config('agroharvest.product_categories'))
+        ['label' => 'Agro Commodity', 'route' => 'stories.index', 'match' => 'stories.*', 'children' => collect(config('agroharvest.story_categories'))
+            ->mapWithKeys(fn ($l, $k) => [$l => route('stories.index', ['category' => $k])])
+            // ->prepend(route('stories.index'), 'All Stories')
+            ->all()],
+        ['label' => 'Seed', 'route' => 'products.index', 'match' => 'products.*', 'children' => collect(config('agroharvest.product_categories'))
             ->mapWithKeys(fn ($l, $k) => [$l => route('products.index', ['category' => $k])])->prepend(route('products.index'), 'All Products')->all()],
-        ['label' => 'Sustainability', 'route' => 'sustainability', 'match' => 'sustainability', 'children' => [
-            'Our Approach' => route('sustainability'),
-            'Soil & Water' => route('sustainability').'#pillars',
-            'Goals & Impact' => route('sustainability').'#goals',
-        ]],
-        ['label' => 'Newsroom', 'route' => 'news.index', 'match' => 'news.*', 'children' => collect(config('agroharvest.news_categories'))
+        // ['label' => 'Sustainability', 'route' => 'sustainability', 'match' => 'sustainability', 'children' => [
+        //     'Our Approach' => route('sustainability'),
+        //     'Soil & Water' => route('sustainability').'#pillars',
+        //     'Goals & Impact' => route('sustainability').'#goals',
+        // ]],
+        ['label' => 'News and Education', 'route' => 'news.index', 'match' => 'news.*', 'children' => collect(config('agroharvest.news_categories'))
             ->mapWithKeys(fn ($l, $k) => [$l => route('news.index', ['category' => $k])])->prepend(route('news.index'), 'Latest News')->all()],
         ['label' => 'Careers', 'route' => 'careers.index', 'match' => 'careers.*', 'children' => [
             'Why Work With Us' => route('careers.index').'#why',
             'Open Positions' => route('careers.index').'#openings',
         ]],
-        ['label' => 'Contact', 'route' => 'contact', 'match' => 'contact', 'children' => []],
+        ['label' => 'Contact Us', 'route' => 'contact', 'match' => 'contact', 'children' => []],
     ];
     // Header sits on top of a dark hero until scrolled
     $base = $transparent
