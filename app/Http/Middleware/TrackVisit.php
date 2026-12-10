@@ -17,7 +17,7 @@ class TrackVisit
         try {
             $ua = (string) $request->userAgent();
             if ($request->isMethod('GET') && $response->getStatusCode() === 200 && ! $request->ajax()
-                && ! $request->is('admin', 'admin/*', 'login', 'build/*', 'storage/*', 'sitemap.xml', 'robots.txt', 'migrate', 'seed', 'clear')
+                && ! $request->is('admin', 'admin/*', 'login', 'build/*', 'storage/*', 'uploads/*', 'sitemap.xml', 'robots.txt', 'migrate', 'seed', 'clear')
                 && ! $request->user()
                 && $ua !== '' && ! preg_match('/bot|crawl|spider|slurp|preview|curl|wget|headless|monitor|lighthouse|python|java\//i', $ua)) {
                 [$device, $browser, $os] = Visit::parseAgent($ua);

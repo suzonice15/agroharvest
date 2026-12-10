@@ -26,3 +26,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# uploaded media (kept on the server, not in git)
+/public/uploads/*
+!/public/uploads/.gitkeep

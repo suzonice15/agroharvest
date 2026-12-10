@@ -24,6 +24,8 @@ class SetupController extends Controller
     /** Clears cache, config, route and compiled-view caches. */
     public function clear(Request $request)
     {
+        \App\Support\Img::ensureUploadFolder(); // also makes sure the media folder exists
+
         return $this->run($request, 'optimize:clear', false, false); // harmless, so no token needed
     }
 

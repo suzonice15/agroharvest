@@ -17,6 +17,9 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** One controller powers every admin CRUD screen, driven by config/admin.php. */
 class ResourceController extends Controller
 {
+    /** @var string[] old pictures to clean up once the record is saved */
+    private array $replacedImages = [];
+
     private function def(string $key): array
     {
         $def = config("admin.resources.{$key}");
@@ -264,6 +267,9 @@ class ResourceController extends Controller
         }
 
         $model->forceFill($data)->save();
+        foreach (array_splice($this->replacedImages, 0) as $old) {
+            Img::deleteIfUnused($old);
+        }
     }
 
     /** Stop administrators from locking themselves out. */
@@ -288,8 +294,10 @@ class ResourceController extends Controller
             $new = $request->input($n) ?: $old;
             abort_unless($new, 422, 'Please choose or upload an image.');
         }
+        // a chosen picture must come from the library (blocks made-up paths); unchanged values stay allowed
+        abort_unless($new === $old || array_key_exists($new, Img::library()), 422, 'That image is not available. Please upload it or choose from the library.');
         if ($old && $old !== $new) {
-            Img::delete($old);
+            $this->replacedImages[] = $old; // removed after saving, and only if no other record uses it
         }
 
         return $new;

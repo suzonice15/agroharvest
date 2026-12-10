@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -11,7 +12,7 @@ use Illuminate\Support\Str;
  * Image references are stored as one string:
  *   "sunset-wheat"         bundled photo in public/images/agro (has an 800w variant)
  *   "slider/slider1-lg.jpg" any file under public/images
- *   "uploads/abc.jpg"       admin upload on the public disk
+ *   "uploads/2026/12/abc.jpg" admin upload, saved straight into public/uploads (no storage:link needed)
  */
 class Img
 {
@@ -23,7 +24,12 @@ class Img
     public static function url(string $v, bool $small = false): string
     {
         if (str_starts_with($v, 'uploads/')) {
-            return asset('storage/'.$v);
+            // new uploads live in public/uploads; older ones may still be in storage/app/public
+            if (! file_exists(public_path($v)) && Storage::disk('public')->exists($v)) {
+                return asset('storage/'.$v);
+            }
+
+            return asset($v);
         }
         if (self::isBundled($v)) {
             return asset('images/agro/'.($small ? 'sm/' : '').$v.'.jpg');
@@ -43,42 +49,88 @@ class Img
         foreach (File::glob(public_path('images/slider/*-lg.jpg')) as $f) {
             $out['slider/'.basename($f)] = 'slider: '.basename($f, '.jpg');
         }
-        foreach (Storage::disk('public')->files('uploads') as $f) {
-            $out[$f] = 'uploaded: '.basename($f);
+        foreach (self::uploads() as $f) {
+            $out[$f] = 'uploaded: '.substr($f, 8);
         }
         ksort($out);
 
         return $out;
     }
 
-    /** Store an upload, downscaled to max 1800px wide JPEG. */
+    /** Relative paths ("uploads/2026/12/x.jpg") of every uploaded picture, newest first. */
+    public static function uploads(): array
+    {
+        $found = [];
+        if (is_dir(public_path('uploads'))) {
+            foreach (File::allFiles(public_path('uploads')) as $f) {
+                if (preg_match('/\.(jpe?g|png|webp)$/i', $f->getFilename())) {
+                    $found[$f->getMTime().'|'.$f->getPathname()] = 'uploads/'.str_replace('\\', '/', $f->getRelativePathname());
+                }
+            }
+        }
+        foreach (Storage::disk('public')->files('uploads') as $f) { // legacy location
+            $found['0|'.$f] = $f;
+        }
+        krsort($found);
+
+        return array_values(array_unique($found));
+    }
+
+    /** Creates public/uploads (and year/month subfolders) when missing, so a fresh server just works. */
+    public static function ensureUploadFolder(string $dir = 'uploads'): void
+    {
+        $path = public_path($dir);
+        if (! is_dir($path)) {
+            @File::makeDirectory($path, 0755, true, true);
+        }
+        abort_unless(is_dir($path) && is_writable($path), 500, "The folder public/{$dir} could not be created or is not writable. Please give it write permission (755 or 775).");
+    }
+
+    /** Save an upload into public/uploads/YYYY/MM/, downscaled to max 1800px wide JPEG. */
     public static function store(UploadedFile $file): string
     {
-        $name = 'uploads/'.Str::random(20).'.jpg';
+        $dir = 'uploads/'.date('Y/m');
+        self::ensureUploadFolder($dir);
+        $base = Str::lower(Str::random(20));
+
         $src = @imagecreatefromstring((string) file_get_contents($file->getRealPath()));
-        if (! $src) {
-            return $file->store('uploads', 'public');
+        if (! $src) { // GD cannot read it: keep the original (type already validated as an image)
+            $ext = in_array(strtolower($file->extension()), ['jpg', 'jpeg', 'png', 'webp'], true) ? strtolower($file->extension()) : 'jpg';
+            $file->move(public_path($dir), "{$base}.{$ext}");
+
+            return "{$dir}/{$base}.{$ext}";
         }
-        $w = imagesx($src);
-        $h = imagesy($src);
-        if ($w > 1800) {
+        if (imagesx($src) > 1800) {
             $src = imagescale($src, 1800);
         }
         // flatten transparency onto white
         $canvas = imagecreatetruecolor(imagesx($src), imagesy($src));
         imagefill($canvas, 0, 0, imagecolorallocate($canvas, 255, 255, 255));
         imagecopy($canvas, $src, 0, 0, 0, 0, imagesx($src), imagesy($src));
-        ob_start();
-        imagejpeg($canvas, null, 82);
-        Storage::disk('public')->put($name, ob_get_clean());
+        imagejpeg($canvas, public_path("{$dir}/{$base}.jpg"), 82);
 
-        return $name;
+        return "{$dir}/{$base}.jpg";
     }
 
-    public static function delete(?string $v): void
+    /** Is this picture still used by any record (including trashed ones) or page-content setting? */
+    public static function inUse(string $v): bool
     {
-        if ($v && str_starts_with($v, 'uploads/')) {
-            Storage::disk('public')->delete($v);
+        foreach (['stories', 'news_articles', 'products', 'slides', 'team_members', 'content_items'] as $table) {
+            if (DB::table($table)->where('image', $v)->exists()) {
+                return true;
+            }
         }
+
+        return DB::table('settings')->where('value', $v)->exists();
+    }
+
+    /** Remove an uploaded file only when nothing refers to it any more. Bundled site images are never touched. */
+    public static function deleteIfUnused(?string $v): void
+    {
+        if (! $v || ! str_starts_with($v, 'uploads/') || str_contains($v, '..') || self::inUse($v)) {
+            return;
+        }
+        File::delete(public_path($v));
+        Storage::disk('public')->delete($v);
     }
 }

@@ -251,6 +251,7 @@ class AdminTest extends TestCase
         $this->get('/migrate?token=secret-123')->assertOk()->assertSee('migrate finished');
         $this->get('/seed?token=secret-123')->assertOk()->assertSee('db:seed finished');
         $this->get('/clear')->assertOk()->assertSee('optimize:clear finished'); // no token needed
+        $this->assertDirectoryExists(public_path('uploads'));
         $this->get('/clear?token=secret-123')->assertOk()->assertSee('optimize:clear finished');
     }
 
@@ -314,5 +315,41 @@ class AdminTest extends TestCase
         $role = Role::create(['name' => 'R', 'slug' => 'r', 'permissions' => ['stories' => ['view', 'create']]]);
         $this->actingAs(User::factory()->create(['role_id' => $role->id]));
         $this->postJson('/admin/story_categories/quick-add', ['label' => 'Nope'])->assertForbidden();
+    }
+
+    public function test_uploads_go_to_public_folder_and_are_cleaned_up_safely(): void
+    {
+        $this->actingAs($this->admin());
+        $base = ['title' => 'Pic Story', 'category' => 'featured', 'excerpt' => 'e', 'body' => 'b', 'author' => 'a', 'read_time' => '1', 'published_at' => '2026-01-01'];
+        $made = [];
+        try {
+            $this->post('/admin/stories', $base + ['image' => '', 'image_file' => \Illuminate\Http\UploadedFile::fake()->image('cover.png', 2400, 1200)])->assertRedirect();
+            $story = Story::firstWhere('title', 'Pic Story');
+            $made[] = $path = $story->image;
+            $this->assertMatchesRegularExpression('#^uploads/\d{4}/\d{2}/[a-z0-9]{20}\.jpg$#', $path);
+            $this->assertFileExists(public_path($path));
+            $this->assertSame(1800, getimagesize(public_path($path))[0]); // downscaled
+            $this->assertStringEndsWith('/'.$path, \App\Support\Img::url($path));
+            $this->assertStringNotContainsString('/storage/', \App\Support\Img::url($path));
+            $this->assertArrayHasKey($path, \App\Support\Img::library());
+
+            // a second record re-uses the same uploaded picture from the library
+            $this->post('/admin/stories', ['title' => 'Second', 'image' => $path] + $base)->assertRedirect();
+            $second = Story::firstWhere('title', 'Second');
+
+            // replacing it on the first record keeps the file because the second still uses it
+            $this->put("/admin/stories/{$story->id}", ['image' => 'crop-rows'] + $base)->assertRedirect();
+            $this->assertFileExists(public_path($path));
+            // once nobody uses it, replacing removes the file
+            $this->put("/admin/stories/{$second->id}", ['title' => 'Second', 'image' => 'crop-rows'] + $base)->assertRedirect();
+            $this->assertFileDoesNotExist(public_path($path));
+
+            // made-up paths are refused
+            $this->post('/admin/stories', ['title' => 'Bad', 'image' => 'uploads/../../.env'] + $base)->assertStatus(422);
+        } finally {
+            foreach ($made as $m) {
+                @unlink(public_path($m));
+            }
+        }
     }
 }

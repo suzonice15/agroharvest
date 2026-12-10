@@ -64,10 +64,18 @@ class PageContentController extends Controller
                 }
             }
 
+            $old = $type === 'image' ? config("agroharvest.t.{$page}.{$name}") : null;
+            if ($type === 'image') {
+                abort_unless($new === $old || $new === $f[1] || array_key_exists($new, Img::library()), 422, 'That image is not available.');
+            }
+
             if ($new === '' || $new === $f[1]) {
                 Setting::where('key', $key)->delete(); // back to the built-in text
             } else {
                 Setting::updateOrCreate(['key' => $key], ['value' => $new]);
+            }
+            if ($old && $old !== $new) {
+                Img::deleteIfUnused($old);
             }
         }
         Cache::forget('site_settings');
