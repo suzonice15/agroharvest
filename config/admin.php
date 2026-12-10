@@ -31,14 +31,14 @@ return [
 
     'resources' => [
         'stories' => [
-            'slug_from' => 'title', 'model' => \App\Models\Story::class, 'label' => 'Stories', 'singular' => 'Story', 'icon' => 'book',
+            'slug_from' => 'title', 'model' => \App\Models\Story::class, 'label' => 'Agro Commodity', 'singular' => 'Agro commodity', 'icon' => 'book',
             'order' => ['published_at', 'desc'], 'actions' => $full, 'public' => 'stories.show', 'search' => ['title'],
             'columns' => ['image' => 'Image', 'title' => 'Title', 'category' => 'Category', 'published_at' => 'Published', 'is_featured' => 'Featured'],
             'fields' => [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:200'],
                 ['name' => 'category', 'label' => 'Category', 'type' => 'select', 'options' => 'config:agroharvest.story_categories', 'quick_add' => 'story_categories', 'rules' => 'required'],
                 ['name' => 'excerpt', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
-                ['name' => 'body', 'label' => 'Story content', 'type' => 'richtext', 'rules' => 'required|string'],
+                ['name' => 'body', 'label' => 'Content', 'type' => 'richtext', 'rules' => 'required|string'],
                 ['name' => 'image', 'label' => 'Cover image', 'type' => 'image', 'rules' => 'required', 'size' => '1600 × 1000 px (landscape, 16:10)', 'min' => [1200, 750]],
                 ['name' => 'author', 'label' => 'Author', 'type' => 'text', 'rules' => 'required|string|max:80', 'default' => 'Editorial Team'],
                 ['name' => 'read_time', 'label' => 'Read time', 'type' => 'text', 'rules' => 'required|string|max:20', 'default' => '5 min read'],
@@ -48,14 +48,14 @@ return [
         ],
 
         'news' => [
-            'slug_from' => 'title', 'model' => \App\Models\NewsArticle::class, 'label' => 'News', 'singular' => 'News article', 'icon' => 'news',
+            'slug_from' => 'title', 'model' => \App\Models\NewsArticle::class, 'label' => 'News and Education', 'singular' => 'Article', 'icon' => 'news',
             'order' => ['published_at', 'desc'], 'actions' => $full, 'public' => 'news.show', 'search' => ['title'],
             'columns' => ['image' => 'Image', 'title' => 'Title', 'category' => 'Type', 'published_at' => 'Published'],
             'fields' => [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:200'],
                 ['name' => 'category', 'label' => 'Type', 'type' => 'select', 'options' => 'config:agroharvest.news_categories', 'quick_add' => 'news_categories', 'rules' => 'required'],
                 ['name' => 'excerpt', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
-                ['name' => 'body', 'label' => 'Article content', 'type' => 'richtext', 'rules' => 'required|string'],
+                ['name' => 'body', 'label' => 'Content', 'type' => 'richtext', 'rules' => 'required|string'],
                 ['name' => 'image', 'label' => 'Cover image', 'type' => 'image', 'rules' => 'required', 'size' => '1600 × 1000 px (landscape, 16:10)', 'min' => [1200, 750]],
                 ['name' => 'published_at', 'label' => 'Publish date', 'type' => 'date', 'rules' => 'required|date', 'default' => 'today'],
             ],
@@ -132,8 +132,8 @@ return [
             ['name' => 'sort', 'label' => 'Display order', 'type' => 'number', 'rules' => 'nullable|integer|min:0', 'default' => 0],
         ]],
 
-        'story_categories' => ['group' => 'story_category', 'label' => 'Story categories', 'singular' => 'Story category', 'icon' => 'tag'] + $opt,
-        'news_categories' => ['group' => 'news_category', 'label' => 'News types', 'singular' => 'News type', 'icon' => 'tag'] + $opt,
+        'story_categories' => ['group' => 'story_category', 'label' => 'Agro Commodity categories', 'singular' => 'Agro commodity category', 'icon' => 'tag'] + $opt,
+        'news_categories' => ['group' => 'news_category', 'label' => 'News and Education types', 'singular' => 'News and education type', 'icon' => 'tag'] + $opt,
         'product_categories' => ['group' => 'product_category', 'label' => 'Seed categories', 'singular' => 'Seed category', 'icon' => 'tag'] + $opt,
 
         'users' => [

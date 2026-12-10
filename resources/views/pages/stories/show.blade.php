@@ -7,7 +7,7 @@
 @section('og_extra')<meta property="article:published_time" content="{{ $story->published_at->toIso8601String() }}"><meta property="article:section" content="{{ $story->categoryLabel() }}">@endsection
 @push('schema')
 <x-seo.jsonld :data="\App\Support\Seo::article($story)" />
-<x-seo.jsonld :data="\App\Support\Seo::breadcrumbs(['Home' => route('home'), 'Our Stories' => route('stories.index'), $story->title => url()->current()])" />
+<x-seo.jsonld :data="\App\Support\Seo::breadcrumbs(['Home' => route('home'), 'Agro Commodity' => route('stories.index'), $story->title => url()->current()])" />
 @endpush
 
 @section('content')
@@ -16,7 +16,7 @@
 </x-page-hero>
 <article class="section">
     <div class="container-x">
-        <nav aria-label="Breadcrumb" class="mb-10 text-sm text-ink/60"><a href="{{ route('stories.index') }}" class="hover:text-leaf-600">← All Stories</a></nav>
+        <nav aria-label="Breadcrumb" class="mb-10 text-sm text-ink/60"><a href="{{ route('stories.index') }}" class="hover:text-leaf-600">← All Agro Commodity</a></nav>
         <div class="prose-ah mx-auto max-w-3xl">
             <p class="!text-2xl !font-semibold !leading-snug text-forest-900 font-display">{{ $story->excerpt }}</p>
             {!! $story->body !!}

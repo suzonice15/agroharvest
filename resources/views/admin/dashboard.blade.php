@@ -18,7 +18,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('admin.guide') }}" class="inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-2.5 text-sm font-semibold text-forest-950 transition hover:bg-gold-300"><x-admin.icon name="help" class="h-4 w-4" />User guide</a>
-            @if($me->allows('stories', 'create'))<a href="{{ route('admin.resource.create', 'stories') }}" class="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"><x-admin.icon name="plus" class="h-4 w-4" />New story</a>@endif
+            @if($me->allows('stories', 'create'))<a href="{{ route('admin.resource.create', 'stories') }}" class="inline-flex items-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"><x-admin.icon name="plus" class="h-4 w-4" />New agro commodity</a>@endif
         </div>
     </div>
 </section>

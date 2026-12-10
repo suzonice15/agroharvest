@@ -8,9 +8,9 @@
 <x-page-hero :eyebrow="t('stories.hero_eyebrow')" :title="t('stories.hero_title')" :text="t('stories.hero_text')" :image="t('stories.hero_image')" alt="" />
 <section class="section">
     <div class="container-x">
-        <x-filter-tabs :items="config('agroharvest.story_categories')" :current="$category" route="stories.index" allLabel="All Stories" />
+        <x-filter-tabs :items="config('agroharvest.story_categories')" :current="$category" route="stories.index" allLabel="All" />
         @if($stories->isEmpty())
-            <div class="mt-12"><x-empty-state title="No stories in this category" text="Try another category or view all stories." :href="route('stories.index')" cta="View All Stories" /></div>
+            <div class="mt-12"><x-empty-state title="Nothing in this category" text="Try another category or view all." :href="route('stories.index')" cta="View All" /></div>
         @else
             <div class="mt-12 grid gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-8"><x-story-card :story="$stories->first()" large /></div>

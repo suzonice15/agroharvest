@@ -9,11 +9,11 @@
  */
 return [
     'stories' => [
-        'where' => 'Our Stories page, the homepage "Stories" section and the Our Stories menu.',
+        'where' => 'The Agro Commodity page, its menu and the homepage Agro Commodity section.',
         'url' => 'stories.index',
         'steps' => [
-            'Click "Add story".',
-            'Type the Title and pick a Category (categories are managed under Dropdown lists → Story categories).',
+            'Click "Add agro commodity".',
+            'Type the Title and pick a Category (categories are managed under Dropdown lists → Agro Commodity categories).',
             'Write a short summary (shown on cards) and the full story. A blank line starts a new paragraph; start a line with "## " for a heading.',
             'Upload a cover image (recommended 1600 × 1000 px) or choose one from the library.',
             'Tick "Show as featured" to place it in the big featured slot, then click Create story.',
@@ -21,10 +21,10 @@ return [
         'tips' => ['The web address (URL) is created automatically from the title and stays the same when you edit.', 'The newest featured story is the large one on the homepage.'],
     ],
     'news' => [
-        'where' => 'Newsroom page, its detail pages and the homepage news strip.',
+        'where' => 'The News and Education page, its detail pages and the homepage news strip.',
         'url' => 'news.index',
-        'steps' => ['Click "Add news article".', 'Fill title, type, summary and content.', 'Upload a cover image (1600 × 1000 px).', 'Set the publish date and save.'],
-        'tips' => ['Articles are sorted by publish date, newest first.', 'News types come from Dropdown lists → News types.'],
+        'steps' => ['Click "Add article".', 'Fill title, type, summary and content.', 'Upload a cover image (1600 × 1000 px).', 'Set the publish date and save.'],
+        'tips' => ['Articles are sorted by publish date, newest first.', 'Types come from Dropdown lists → News and Education types.'],
     ],
     'products' => [
         'where' => 'The Seed menu and page (its detail pages, the footer links and the homepage).',
@@ -81,15 +81,15 @@ return [
         'tips' => ['Removing a subscriber moves them to Trash; if they sign up again they are restored automatically.'],
     ],
     'story_categories' => [
-        'where' => 'The Category dropdown when you add a story, the filter tabs on Our Stories and the menu dropdown.',
+        'where' => 'The Category dropdown when you add a story, the filter tabs on the Agro Commodity page and the menu dropdown.',
         'url' => 'stories.index',
-        'steps' => ['Click "Add story category" and type a name.', 'Use Display order to arrange the tabs.', 'Untick "Show in dropdown" to hide a category without deleting it.'],
-        'tips' => ['A category that is used by stories cannot be deleted — hide it instead.'],
+        'steps' => ['Click "Add agro commodity category" and type a name.', 'Use Display order to arrange the tabs.', 'Untick "Show in dropdown" to hide a category without deleting it.'],
+        'tips' => ['A category that is used by agro commodity items cannot be deleted — hide it instead.'],
     ],
     'news_categories' => [
-        'where' => 'The Type dropdown when you add news, the filter tabs on the Newsroom and the menu dropdown.',
+        'where' => 'The Type dropdown when you add an article, the filter tabs on the News and Education page and the menu dropdown.',
         'url' => 'news.index',
-        'steps' => ['Click "Add news type" and type a name.', 'Arrange with Display order.'],
+        'steps' => ['Click "Add news and education type" and type a name.', 'Arrange with Display order.'],
         'tips' => ['A type that is used by articles cannot be deleted — hide it instead.'],
     ],
     'product_categories' => [
@@ -123,7 +123,7 @@ return [
         'tips' => ['The sitemap (/sitemap.xml) and robots.txt update by themselves.', 'Write a different title and summary for every page — Google ignores duplicates.', 'Use clear cover images at the recommended size; they become the preview picture when shared.'],
     ],
     'content' => [
-        'where' => 'Every headline, paragraph, button label and picture written into the pages: Home, About, Sustainability, Contact, Stories, Newsroom, Seed, plus the Privacy and Terms pages.',
+        'where' => 'Every headline, paragraph, button label and picture written into the pages: Home, About, Sustainability, Contact, Agro Commodity, News and Education, Seed, plus the Privacy and Terms pages.',
         'url' => 'home',
         'steps' => ['Open Page content and pick a page tab (for example "Home page").', 'Change any text box or picture. Each box is named after the place it appears, such as "Hero · big headline".', 'Wrap a word in *stars* in a headline to colour it green, for example Growing a *Better* Tomorrow.', 'Click Save changes and open the page to see it.', 'Texts for stories, products, jobs, team and so on are edited in their own menus; the "Google title/description" boxes control search-result text.'],
         'tips' => ['Clear a box and save to go back to the original text.', 'Picture boxes show the recommended size.'],

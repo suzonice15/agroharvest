@@ -4,13 +4,13 @@
 @section('og_image', $product->image)
 @push('schema')
 <x-seo.jsonld :data="\App\Support\Seo::product($product)" />
-<x-seo.jsonld :data="\App\Support\Seo::breadcrumbs(['Home' => route('home'), 'Products and Services' => route('products.index'), $product->name => url()->current()])" />
+<x-seo.jsonld :data="\App\Support\Seo::breadcrumbs(['Home' => route('home'), 'Seed' => route('products.index'), $product->name => url()->current()])" />
 @endpush
 
 @section('content')
 <section class="bg-sand-50 pb-20 pt-28 sm:pt-32">
     <div class="container-x">
-        <nav aria-label="Breadcrumb" class="mb-8 text-sm text-ink/60"><a href="{{ route('products.index') }}" class="hover:text-leaf-600">Products and Services</a> / <a href="{{ route('products.index', ['category' => $product->category]) }}" class="hover:text-leaf-600">{{ $product->categoryLabel() }}</a></nav>
+        <nav aria-label="Breadcrumb" class="mb-8 text-sm text-ink/60"><a href="{{ route('products.index') }}" class="hover:text-leaf-600">Seed</a> / <a href="{{ route('products.index', ['category' => $product->category]) }}" class="hover:text-leaf-600">{{ $product->categoryLabel() }}</a></nav>
         <div class="grid items-center gap-12 lg:grid-cols-2">
             <div class="rise aspect-[4/3] overflow-hidden rounded-3xl"><x-img :name="$product->image" :alt="$product->name" eager sizes="(min-width:1024px) 50vw, 100vw" /></div>
             <div class="rise" style="--d:200ms">

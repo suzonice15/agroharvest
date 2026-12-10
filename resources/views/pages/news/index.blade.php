@@ -11,7 +11,7 @@
         <x-filter-tabs :items="config('agroharvest.news_categories')" :current="$category" route="news.index" allLabel="Latest" />
         <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @forelse($articles as $a)<x-news-card :article="$a" />@empty
-                <div class="md:col-span-2 lg:col-span-3"><x-empty-state title="No news in this category" :href="route('news.index')" cta="View Latest News" /></div>
+                <div class="md:col-span-2 lg:col-span-3"><x-empty-state title="No news in this category" :href="route('news.index')" cta="View Latest" /></div>
             @endforelse
         </div>
     </div>

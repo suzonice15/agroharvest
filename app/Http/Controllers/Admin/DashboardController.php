@@ -16,8 +16,8 @@ class DashboardController extends Controller
     {
         $user = auth()->user();
         $cards = collect([
-            ['Stories', Story::count(), 'stories', 'book', 'emerald'],
-            ['News articles', NewsArticle::count(), 'news', 'news', 'sky'],
+            ['Agro Commodity', Story::count(), 'stories', 'book', 'emerald'],
+            ['News and Education', NewsArticle::count(), 'news', 'news', 'sky'],
             ['Seeds', Product::count(), 'products', 'box', 'amber'],
             ['Unread messages', ContactMessage::unread()->count(), 'messages', 'mail', 'rose'],
             ['Subscribers', Subscriber::count(), 'subscribers', 'inbox', 'orange'],

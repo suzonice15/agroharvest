@@ -10,7 +10,7 @@
         ]],
         ['label' => 'Agro Commodity', 'route' => 'stories.index', 'match' => 'stories.*', 'children' => collect(config('agroharvest.story_categories'))
             ->mapWithKeys(fn ($l, $k) => [$l => route('stories.index', ['category' => $k])])
-            // ->prepend(route('stories.index'), 'All Stories')
+            // ->prepend(route('stories.index'), 'All')
             ->all()],
         ['label' => 'Seed', 'route' => 'products.index', 'match' => 'products.*', 'children' => collect(config('agroharvest.product_categories'))
             ->mapWithKeys(fn ($l, $k) => [$l => route('products.index', ['category' => $k])])->prepend(route('products.index'), 'All Products')->all()],
