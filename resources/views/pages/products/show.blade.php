@@ -2,6 +2,10 @@
 @section('title', $product->name)
 @section('description', $product->summary)
 @section('og_image', $product->image)
+@push('schema')
+<x-seo.jsonld :data="\App\Support\Seo::product($product)" />
+<x-seo.jsonld :data="\App\Support\Seo::breadcrumbs(['Home' => route('home'), 'Products and Services' => route('products.index'), $product->name => url()->current()])" />
+@endpush
 
 @section('content')
 <section class="bg-sand-50 pb-20 pt-32 sm:pt-40">

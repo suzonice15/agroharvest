@@ -1,17 +1,17 @@
 @extends('layouts.app')
-@section('title', 'Careers')
-@section('description', 'Build a career with purpose at Agro Harvest. Explore our culture, benefits and open positions.')
+@section('title', t('careers.seo_title'))
+@section('description', t('careers.seo_description'))
 @section('hero', 'dark')
 @section('og_image', 'field-workers')
 
 @section('content')
-<x-page-hero eyebrow="Careers" title="Grow your career with us" text="Join a team that is helping agriculture grow stronger and greener." image="field-workers" alt="Farm workers harvesting in a green field">
-    <a href="#openings" class="btn btn-primary rise mt-8" style="--d:500ms">View Open Positions</a>
+<x-page-hero :eyebrow="t('careers.hero_eyebrow')" :title="t('careers.hero_title')" :text="t('careers.hero_text')" :image="t('careers.hero_image')" alt="">
+    <a href="#openings" class="btn btn-primary rise mt-8" style="--d:500ms">{{ t('careers.hero_btn') }}</a>
 </x-page-hero>
 
 <section id="why" class="section">
     <div class="container-x">
-        <x-heading eyebrow="Why Work With Us" title="Work that matters, in a culture that cares" />
+        <x-heading :eyebrow="t('careers.why_eyebrow')" :title="t('careers.why_title')" />
         <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($culture as $i => $c)
                 <div class="reveal border-t-2 border-leaf-500 pt-6" style="--d:{{ ($i % 3) * 100 }}ms"><h3 class="text-2xl text-forest-900">{{ $c->title }}</h3><p class="mt-3 text-ink/70">{{ $c->text }}</p></div>
@@ -22,7 +22,7 @@
 
 <section id="openings" class="section bg-sand-50">
     <div class="container-x">
-        <x-heading eyebrow="Career Opportunities" title="Open positions" />
+        <x-heading :eyebrow="t('careers.open_eyebrow')" :title="t('careers.open_title')" />
         <div class="mt-10"><x-filter-tabs :items="$departments->mapWithKeys(fn ($d) => [$d => $d])->all()" :current="$department" route="careers.index" param="department" allLabel="All Departments" /></div>
         <div class="mt-10 grid gap-4">
             @forelse($jobs as $j)
@@ -38,7 +38,7 @@
                     </div>
                 </article>
             @empty
-                <x-empty-state title="No open positions right now" text="Check back soon, or send us your details through the contact page." :href="route('contact')" cta="Contact Us" />
+                <x-empty-state :title="t('careers.empty_title')" :text="t('careers.empty_text')" :href="route('contact')" cta="Contact Us" />
             @endforelse
         </div>
     </div>

@@ -4,6 +4,11 @@
 @section('og_image', $article->image)
 @section('og_type', 'article')
 @section('hero', 'dark')
+@section('og_extra')<meta property="article:published_time" content="{{ $article->published_at->toIso8601String() }}"><meta property="article:section" content="{{ $article->categoryLabel() }}">@endsection
+@push('schema')
+<x-seo.jsonld :data="\App\Support\Seo::article($article, 'NewsArticle')" />
+<x-seo.jsonld :data="\App\Support\Seo::breadcrumbs(['Home' => route('home'), 'Newsroom' => route('news.index'), $article->title => url()->current()])" />
+@endpush
 
 @section('content')
 <x-page-hero :eyebrow="$article->categoryLabel()" :title="$article->title" :image="$article->image" :alt="$article->title">

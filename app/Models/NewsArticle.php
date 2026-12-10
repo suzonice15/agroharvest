@@ -15,6 +15,12 @@ class NewsArticle extends Model
         return ['published_at' => 'date'];
     }
 
+    /** Only the columns cards need — skips the long body text. */
+    public function scopeCard($query)
+    {
+        return $query->select(['id', 'slug', 'title', 'category', 'excerpt', 'image', 'published_at']);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

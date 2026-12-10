@@ -101,4 +101,6 @@ return [
         'Contract' => 'Contract',
         'Internship' => 'Internship',
     ],
+
+    'seo' => ['verification' => '', 'analytics_id' => ''],
 ];

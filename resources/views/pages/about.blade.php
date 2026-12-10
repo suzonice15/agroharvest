@@ -1,23 +1,23 @@
 @extends('layouts.app')
-@section('title', 'About Agro Harvest')
-@section('description', 'Learn about Agro Harvest — our mission, vision, values, leadership and commitment to farmers and sustainable agriculture.')
+@section('title', t('about.seo_title'))
+@section('description', t('about.seo_description'))
 @section('hero', 'dark')
 @section('og_image', 'farmer-planting')
 
 @section('content')
-<x-page-hero eyebrow="About Agro Harvest" title="Cultivating trust, season after season" text="An agribusiness built on quality, partnership and respect for the land." image="green-hills" alt="Rolling green hills with farmland" />
+<x-page-hero :eyebrow="t('about.hero_eyebrow')" :title="t('about.hero_title')" :text="t('about.hero_text')" :image="t('about.hero_image')" alt="" />
 
 <section class="section">
     <div class="container-x grid gap-14 lg:grid-cols-12">
-        <div class="reveal lg:col-span-5"><p class="eyebrow">Our Company</p><h2 class="display-md text-forest-900">Agriculture is our craft and our calling.</h2></div>
+        <div class="reveal lg:col-span-5"><p class="eyebrow">{{ t('about.company_eyebrow') }}</p><h2 class="display-md text-forest-900">{{ t('about.company_title') }}</h2></div>
         <div class="reveal space-y-5 text-lg leading-relaxed text-ink/75 lg:col-span-7">
-            <p>Agro Harvest supplies seeds, crop solutions and farming technology, and works alongside growers with practical advice from planting to harvest.</p>
-            <p>We combine hands-on field experience with proven innovation, so farmers of every size can improve yield, protect their land and build a stronger livelihood.</p>
+            <p>{{ t('about.company_p1') }}</p>
+            <p>{{ t('about.company_p2') }}</p>
         </div>
     </div>
     <div class="container-x mt-16 grid gap-6 lg:grid-cols-3">
-        <div class="reveal aspect-[16/11] overflow-hidden rounded-2xl lg:col-span-2"><x-img name="tractor-field" alt="A tractor working a wheat field" /></div>
-        <div class="reveal aspect-[4/5] overflow-hidden rounded-2xl lg:aspect-auto" style="--d:150ms"><x-img name="wheat-grain" alt="Close-up of harvested wheat grain" sizes="33vw" /></div>
+        <div class="reveal aspect-[16/11] overflow-hidden rounded-2xl lg:col-span-2"><x-img :name="t('about.image1')" alt="" /></div>
+        <div class="reveal aspect-[4/5] overflow-hidden rounded-2xl lg:aspect-auto" style="--d:150ms"><x-img :name="t('about.image2')" alt="" sizes="33vw" /></div>
     </div>
 </section>
 
@@ -30,7 +30,7 @@
 
 <section id="values" class="section">
     <div class="container-x">
-        <x-heading eyebrow="Our Values" title="What guides every decision" />
+        <x-heading :eyebrow="t('about.values_eyebrow')" :title="t('about.values_title')" />
         <ol class="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($values as $i => $v)
                 <li class="reveal border-t border-forest-900/20 pt-6" style="--d:{{ $i * 80 }}ms">
@@ -45,7 +45,7 @@
 
 <section id="impact" class="section bg-sand-100">
     <div class="container-x">
-        <x-heading eyebrow="Our Impact" title="Achievements & statistics" text="Illustrative sample figures shown for design purposes — to be replaced with verified company data." />
+        <x-heading :eyebrow="t('about.impact_eyebrow')" :title="t('about.impact_title')" :text="t('about.impact_text')" />
         <dl class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-sand-400/40 lg:grid-cols-4">
             @foreach($stats as $s)
                 <div class="reveal bg-sand-50 p-8">
@@ -59,7 +59,7 @@
 
 <section id="leadership" class="section">
     <div class="container-x">
-        <x-heading eyebrow="Leadership" title="The people behind the harvest" text="Placeholder profiles — names and roles to be confirmed." />
+        <x-heading :eyebrow="t('about.team_eyebrow')" :title="t('about.team_title')" :text="t('about.team_text')" />
         <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             @foreach($team as $i => $m)
                 <figure class="reveal" style="--d:{{ $i * 100 }}ms">
@@ -71,5 +71,5 @@
     </div>
 </section>
 
-<x-cta-band title="Partner with Agro Harvest" text="Let’s talk about what a better harvest looks like for you." />
+<x-cta-band :title="t('about.cta_title')" :text="t('about.cta_text')" />
 @endsection

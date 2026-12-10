@@ -17,8 +17,6 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** One controller powers every admin CRUD screen, driven by config/admin.php. */
 class ResourceController extends Controller
 {
-    private const ALLOWED_HTML = '<p><h2><h3><h4><ul><ol><li><strong><b><em><i><a><br><blockquote>';
-
     private function def(string $key): array
     {
         $def = config("admin.resources.{$key}");
@@ -278,21 +276,7 @@ class ResourceController extends Controller
 
     private function cleanHtml(string $text): string
     {
-        $text = trim($text);
-        if (! preg_match('/<\w+[^>]*>/', $text)) {
-            // plain text: blank line = paragraph, "## " = heading
-            $text = collect(preg_split('/\R{2,}/', $text))->map(function ($b) {
-                $b = trim($b);
-
-                return str_starts_with($b, '## ')
-                    ? '<h2>'.e(substr($b, 3)).'</h2>'
-                    : '<p>'.nl2br(e($b)).'</p>';
-            })->implode("\n");
-        }
-        $clean = strip_tags($text, self::ALLOWED_HTML);
-
-        // drop inline event handlers / javascript: urls that survive strip_tags
-        return preg_replace(['/\son\w+\s*=\s*("[^"]*"|\'[^\']*\')/i', '/javascript:/i'], '', $clean);
+        return \App\Support\Html::clean($text);
     }
 
     private function uniqueSlug(string $modelClass, string $base, Model $current): string

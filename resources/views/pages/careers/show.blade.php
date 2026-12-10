@@ -2,6 +2,11 @@
 @section('title', $job->title.' — Careers')
 @section('description', $job->summary)
 @section('og_image', 'field-workers')
+@if(! $job->is_open)@section('robots', 'noindex, follow')@endif
+@push('schema')
+<x-seo.jsonld :data="\App\Support\Seo::job($job)" />
+<x-seo.jsonld :data="\App\Support\Seo::breadcrumbs(['Home' => route('home'), 'Careers' => route('careers.index'), $job->title => url()->current()])" />
+@endpush
 
 @section('content')
 <section class="bg-sand-50 pb-16 pt-32 sm:pt-40">

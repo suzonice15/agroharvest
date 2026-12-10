@@ -232,6 +232,10 @@ return [
             ['key' => 'contact.address', 'label' => 'Address', 'type' => 'text'],
             ['key' => 'contact.hours', 'label' => 'Opening hours', 'type' => 'text'],
         ],
+        'Search engines (SEO) & analytics' => [
+            ['key' => 'seo.verification', 'label' => 'Google Search Console verification code', 'type' => 'text', 'help' => 'Only the code from the meta tag: content="THIS-PART". Lets Google confirm you own the site.'],
+            ['key' => 'seo.analytics_id', 'label' => 'Google Analytics ID', 'type' => 'text', 'help' => 'Looks like G-XXXXXXXXXX. Leave empty to switch analytics off.'],
+        ],
         'Social media links' => [
             ['key' => 'social.Facebook', 'label' => 'Facebook URL', 'type' => 'text'],
             ['key' => 'social.LinkedIn', 'label' => 'LinkedIn URL', 'type' => 'text'],

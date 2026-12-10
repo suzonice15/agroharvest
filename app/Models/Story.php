@@ -15,6 +15,12 @@ class Story extends Model
         return ['is_featured' => 'boolean', 'published_at' => 'date'];
     }
 
+    /** Only the columns cards need — skips the long body text. */
+    public function scopeCard($query)
+    {
+        return $query->select(['id', 'slug', 'title', 'category', 'excerpt', 'image', 'author', 'read_time', 'is_featured', 'published_at']);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

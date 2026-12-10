@@ -5,8 +5,8 @@
     $me = auth()->user();
     $sections = [];
     foreach (config('admin.groups') as $group => $keys) { $sections[$group] = $keys; }
-    $sections['Site'] = ['visitors', 'settings'];
-    $label = fn ($k) => $res[$k]['label'] ?? ['visitors' => 'Visitors', 'settings' => 'Site settings'][$k];
+    $sections['Site'] = ['content', 'seo', 'visitors', 'settings'];
+    $label = fn ($k) => $res[$k]['label'] ?? ['seo' => 'SEO & sharing', 'content' => 'Page content', 'visitors' => 'Visitors', 'settings' => 'Site settings'][$k];
 @endphp
 @section('content')
 <section class="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-forest-900 to-forest-700 p-6 text-white sm:p-9">
@@ -23,15 +23,15 @@
 </div>
 
 @foreach($sections as $group => $keys)
-    @php $keys = array_filter($keys, fn ($k) => isset($guide[$k]) && $me->allows($k)); @endphp
+    @php $keys = array_filter($keys, fn ($k) => isset($guide[$k]) && $me->allows($k === "seo" ? "settings" : $k)); @endphp
     @if($keys)
         <h2 class="mb-3 mt-10 text-xs font-bold uppercase tracking-[0.2em] text-leaf-600">{{ $group }}</h2>
         <div class="space-y-3">
             @foreach($keys as $k)
-                @php $g = $guide[$k]; $menuUrl = $k === 'visitors' ? route('admin.visitors') : ($k === 'settings' ? route('admin.settings') : route('admin.resource.index', $k)); @endphp
+                @php $g = $guide[$k]; $menuUrl = $k === 'seo' ? route('admin.settings') : ($k === 'content' ? route('admin.content') : ($k === 'visitors' ? route('admin.visitors') : ($k === 'settings' ? route('admin.settings') : route('admin.resource.index', $k)))); @endphp
                 <details class="card group overflow-hidden">
                     <summary class="flex cursor-pointer list-none items-center gap-3 px-5 py-4 hover:bg-mist-50">
-                        <span class="grid h-9 w-9 place-items-center rounded-lg bg-forest-900 text-gold-400"><x-admin.icon :name="$res[$k]['icon'] ?? ($k === 'visitors' ? 'eye' : 'settings')" class="h-[18px] w-[18px]" /></span>
+                        <span class="grid h-9 w-9 place-items-center rounded-lg bg-forest-900 text-gold-400"><x-admin.icon :name="$res[$k]['icon'] ?? ($k === 'visitors' ? 'eye' : ($k === 'content' ? 'edit' : ($k === 'seo' ? 'eye' : 'settings')))" class="h-[18px] w-[18px]" /></span>
                         <span class="font-semibold text-forest-900">{{ $label($k) }}</span>
                         <svg class="ml-auto h-5 w-5 text-ink/40 transition group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
                     </summary>

@@ -15,6 +15,12 @@ class Product extends Model
         return ['features' => 'array', 'is_featured' => 'boolean'];
     }
 
+    /** Only the columns cards need — skips the long body text. */
+    public function scopeCard($query)
+    {
+        return $query->select(['id', 'slug', 'name', 'category', 'summary', 'image', 'sort', 'is_featured']);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

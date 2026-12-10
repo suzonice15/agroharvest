@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Site;
 use App\Models\ContentItem;
 use App\Models\JobOpening;
 use Illuminate\Contracts\View\View;
@@ -13,13 +14,13 @@ class CareerController extends Controller
     public function index(Request $request): View
     {
         $department = $request->query('department');
-        $all = JobOpening::where('is_open', true)->latest('posted_at')->get();
+        $all = Site::remember('jobs', fn () => JobOpening::where('is_open', true)->latest('posted_at')->get());
 
         return view('pages.careers.index', [
             'jobs' => $department ? $all->where('department', $department)->values() : $all,
             'departments' => $all->pluck('department')->unique()->values(),
             'department' => $department,
-            'culture' => ContentItem::group('culture')->get(),
+            'culture' => Site::remember('culture', fn () => ContentItem::group('culture')->get()),
         ]);
     }
 

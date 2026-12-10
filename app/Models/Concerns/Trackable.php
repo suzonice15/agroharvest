@@ -20,6 +20,9 @@ trait Trackable
                 $model->setAttribute('deleted_by', Auth::id());
             }
         });
+        static::saved(fn () => \App\Support\Site::bust());
+        static::deleted(fn () => \App\Support\Site::bust());
+        static::restored(fn () => \App\Support\Site::bust());
         static::restoring(fn ($model) => $model->setAttribute('deleted_by', null));
     }
 

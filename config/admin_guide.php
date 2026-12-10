@@ -140,6 +140,18 @@ return [
         'steps' => ['Open Site settings.', 'Update tagline, description, mission, vision, contact details and social links.', 'Click Save settings — changes are live immediately.'],
         'tips' => ['Leave a field empty to use the built-in default text.'],
     ],
+    'seo' => [
+        'where' => 'Search results (Google, Bing) and link previews when someone shares a page on Facebook, WhatsApp or LinkedIn.',
+        'url' => 'home',
+        'steps' => ['For every main page, set "Browser / Google title" and "Google description" under Page content (keep titles under 60 and descriptions under 160 characters).', 'Each story, news item and product uses its own title, short summary and cover image automatically.', 'Under Site settings → Search engines, paste your Google Search Console code, then submit https://your-domain/sitemap.xml in Search Console.', 'Optionally add a Google Analytics ID (G-XXXXXXXXXX).'],
+        'tips' => ['The sitemap (/sitemap.xml) and robots.txt update by themselves.', 'Write a different title and summary for every page — Google ignores duplicates.', 'Use clear cover images at the recommended size; they become the preview picture when shared.'],
+    ],
+    'content' => [
+        'where' => 'Every headline, paragraph, button label and picture written into the pages: Home, About, Sustainability, Careers, Contact, Stories, Newsroom, Products, plus the Privacy and Terms pages.',
+        'url' => 'home',
+        'steps' => ['Open Page content and pick a page tab (for example "Home page").', 'Change any text box or picture. Each box is named after the place it appears, such as "Hero · big headline".', 'Wrap a word in *stars* in a headline to colour it green, for example Growing a *Better* Tomorrow.', 'Click Save changes and open the page to see it.', 'Texts for stories, products, jobs, team and so on are edited in their own menus; the "Google title/description" boxes control search-result text.'],
+        'tips' => ['Clear a box and save to go back to the original text.', 'Picture boxes show the recommended size.'],
+    ],
     'visitors' => [
         'where' => 'Nothing is public. Shows how many people visit your website.',
         'url' => null,

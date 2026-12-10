@@ -6,6 +6,8 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SeoController;
+use App\Http\Controllers\SetupController;
 use App\Http\Controllers\StoryController;
 use App\Http\Controllers\Admin;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +35,13 @@ Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:6,1');
 Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsletter.store')->middleware('throttle:6,1');
 
+Route::get('/robots.txt', [SeoController::class, 'robots']);
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
+
+/* ---------- Install helpers: /migrate?token=...  and  /seed?token=...  (need SETUP_TOKEN in .env) ---------- */
+Route::get('/migrate', [SetupController::class, 'migrate'])->middleware('throttle:10,1');
+Route::get('/seed', [SetupController::class, 'seed'])->middleware('throttle:10,1');
+
 /* ---------- Admin panel ---------- */
 Route::get('/login', fn () => redirect()->route('admin.login'))->name('login');
 
@@ -46,6 +55,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('settings', [Admin\SettingsController::class, 'edit'])->name('settings');
         Route::put('settings', [Admin\SettingsController::class, 'update'])->name('settings.update');
+        Route::get('content/{page?}', [Admin\PageContentController::class, 'edit'])->name('content');
+        Route::put('content/{page}', [Admin\PageContentController::class, 'update'])->name('content.update');
         Route::get('visitors', [Admin\VisitorController::class, 'index'])->name('visitors');
         Route::get('guide', [Admin\GuideController::class, 'index'])->name('guide');
         Route::get('account', [Admin\AccountController::class, 'edit'])->name('account');

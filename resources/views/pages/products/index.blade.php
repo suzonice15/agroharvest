@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Products and Services')
-@section('description', 'Seeds, crop solutions, soil nutrition, farming technology and advisory services from Agro Harvest.')
+@section('title', t('products.seo_title'))
+@section('description', t('products.seo_description'))
 @section('hero', 'dark')
 @section('og_image', 'corn-seedlings')
 
 @section('content')
-<x-page-hero eyebrow="Products and Services" title="Solutions for every stage of the season" text="From seed to harvest, explore the products and expertise that help farms thrive." image="crop-rows" alt="Rows of healthy crops in a field" />
+<x-page-hero :eyebrow="t('products.hero_eyebrow')" :title="t('products.hero_title')" :text="t('products.hero_text')" :image="t('products.hero_image')" alt="" />
 <section class="section">
     <div class="container-x">
         <x-filter-tabs :items="config('agroharvest.product_categories')" :current="$category" route="products.index" allLabel="All Solutions" />
@@ -16,5 +16,5 @@
         </div>
     </div>
 </section>
-<x-cta-band title="Not sure what you need?" text="Our agronomists will help you choose the right solution for your crop and soil." label="Talk to an Expert" image="soil-hands" />
+<x-cta-band :title="t('products.cta_title')" :text="t('products.cta_text')" label="Talk to an Expert" image="soil-hands" />
 @endsection

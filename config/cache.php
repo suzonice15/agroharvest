@@ -131,6 +131,21 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    // Only the classes our own page cache stores (see App\Support\Site). Everything else stays blocked.
+    'serializable_classes' => [
+        \Illuminate\Database\Eloquent\Collection::class,
+        \Illuminate\Support\Collection::class,
+        \Illuminate\Support\Carbon::class,
+        \Carbon\Carbon::class,
+        \Carbon\CarbonImmutable::class,
+        \App\Models\Story::class,
+        \App\Models\NewsArticle::class,
+        \App\Models\Product::class,
+        \App\Models\JobOpening::class,
+        \App\Models\Slide::class,
+        \App\Models\Stat::class,
+        \App\Models\TeamMember::class,
+        \App\Models\ContentItem::class,
+    ],
 
 ];

@@ -54,6 +54,7 @@ class Admin
             }
         }
         $out['settings'] = ['label' => 'Site settings', 'group' => 'Site', 'verbs' => ['view', 'edit']];
+        $out['content'] = ['label' => 'Page content', 'group' => 'Site', 'verbs' => ['view', 'edit']];
         $out['visitors'] = ['label' => 'Visitors report', 'group' => 'Site', 'verbs' => ['view']];
 
         return $out;

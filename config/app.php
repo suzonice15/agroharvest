@@ -123,4 +123,7 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    // Secret for the /setup/* browser install routes. Leave empty to keep them switched off.
+    'setup_token' => env('SETUP_TOKEN'),
+
 ];

@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Newsroom')
-@section('description', 'Press releases, corporate announcements, events and updates from Agro Harvest.')
+@section('title', t('news.seo_title'))
+@section('description', t('news.seo_description'))
 @section('hero', 'dark')
 @section('og_image', 'green-hills')
 
 @section('content')
-<x-page-hero eyebrow="Newsroom" title="News, announcements and events" text="The latest from Agro Harvest." image="green-hills" alt="Green hills with farmland" />
+<x-page-hero :eyebrow="t('news.hero_eyebrow')" :title="t('news.hero_title')" :text="t('news.hero_text')" :image="t('news.hero_image')" alt="" />
 <section class="section">
     <div class="container-x">
         <x-filter-tabs :items="config('agroharvest.news_categories')" :current="$category" route="news.index" allLabel="Latest" />

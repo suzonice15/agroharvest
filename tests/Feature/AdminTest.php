@@ -190,4 +190,97 @@ class AdminTest extends TestCase
         $this->get('/admin/guide')->assertOk()->assertSee('How to use this admin panel');
         $this->assertDatabaseCount('visits', 1); // admin pages are not tracked
     }
+
+    /** Settings are loaded at boot, once per request in real life — emulate the next request. */
+    private function nextRequest(): void
+    {
+        (new \App\Providers\AppServiceProvider($this->app))->boot();
+    }
+
+    public function test_page_content_is_editable_and_resets(): void
+    {
+        $this->actingAs($this->admin());
+        $this->get('/admin/content')->assertOk()->assertSee('Hero · big headline');
+        foreach (array_keys(config('page_content.pages')) as $page) {
+            $this->get("/admin/content/{$page}")->assertOk();
+        }
+
+        $this->get('/')->assertOk()->assertSee('Rooted in the field');
+        $this->put('/admin/content/home', ['f_hero_title' => 'Grow *Faster* Always', 'f_intro_title' => 'My new intro <b>x</b>'])->assertRedirect();
+        $this->nextRequest();
+        $this->get('/')->assertOk()->assertSee('Grow')->assertSee('Faster', false)->assertSee('My new intro &lt;b&gt;x&lt;/b&gt;', false);
+        $this->assertDatabaseHas('settings', ['key' => 't.home.hero_title']);
+
+        // clearing restores the built-in text and removes the override row
+        $this->put('/admin/content/home', ['f_hero_title' => '', 'f_intro_title' => ''])->assertRedirect();
+        $this->assertDatabaseMissing('settings', ['key' => 't.home.hero_title']);
+        config(['agroharvest.t' => []]);
+        $this->nextRequest();
+        $this->get('/')->assertSee('Rooted in the field');
+    }
+
+    public function test_legal_pages_and_hero_image_come_from_content(): void
+    {
+        $this->actingAs($this->admin());
+        $this->put('/admin/content/legal', ['f_privacy_body' => "We keep your data safe.\n\n## Rights\n\nYou may ask us to delete it."])->assertRedirect();
+        $this->nextRequest();
+        $this->get('/privacy-policy')->assertOk()->assertSee('We keep your data safe.')->assertSee('<h2>Rights</h2>', false);
+        $this->put('/admin/content/about', ['f_hero_image' => 'crop-rows'])->assertRedirect();
+        $this->nextRequest();
+        $this->get('/about-agro-harvest')->assertOk()->assertSee('crop-rows', false);
+    }
+
+    public function test_public_cache_refreshes_when_content_changes(): void
+    {
+        $this->actingAs($this->admin());
+        $this->get('/our-stories')->assertOk()->assertDontSee('Fresh Cached Story');
+        $this->post('/admin/stories', ['title' => 'Fresh Cached Story', 'category' => 'featured', 'excerpt' => 'e', 'body' => 'b', 'image' => 'crop-rows',
+            'author' => 'a', 'read_time' => '1 min', 'published_at' => '2026-01-01']);
+        auth()->logout();
+        $this->get('/our-stories')->assertSee('Fresh Cached Story');
+        $this->get('/')->assertSee('Fresh Cached Story');
+    }
+
+    public function test_migrate_and_seed_routes_need_the_secret_token(): void
+    {
+        $this->get('/migrate?token=anything')->assertNotFound(); // disabled when no token is configured
+        $this->get('/seed?token=anything')->assertNotFound();
+        config(['app.setup_token' => 'secret-123']);
+        $this->get('/migrate')->assertNotFound();
+        $this->get('/seed?token=wrong')->assertNotFound();
+        $this->get('/migrate?token=secret-123')->assertOk()->assertSee('migrate finished');
+        $this->get('/seed?token=secret-123')->assertOk()->assertSee('db:seed finished');
+    }
+
+    public function test_cached_public_pages_render_on_repeat_requests(): void
+    {
+        config(['cache.default' => 'file']);
+        \Illuminate\Support\Facades\Cache::flush();
+        foreach (['/', '/about-agro-harvest', '/sustainability', '/our-stories', '/newsroom', '/products-and-services', '/careers'] as $url) {
+            $this->get($url)->assertOk();
+            $this->get($url)->assertOk(); // served from the real cache store
+        }
+        \Illuminate\Support\Facades\Cache::flush();
+    }
+
+    public function test_seo_basics(): void
+    {
+        $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /admin')->assertSee('/sitemap.xml');
+        $story = Story::create(['slug' => 'seo-story', 'title' => 'SEO Story', 'category' => 'featured', 'excerpt' => 'Summary here', 'body' => '<p>b</p>', 'image' => 'crop-rows', 'author' => 'Ann', 'read_time' => '1', 'published_at' => '2026-01-01']);
+        $job = \App\Models\JobOpening::create(['slug' => 'agronomist', 'title' => 'Agronomist', 'department' => 'Field', 'location' => 'Dhaka', 'type' => 'Full-time', 'summary' => 's', 'responsibilities' => ['a'], 'requirements' => ['b'], 'is_open' => true, 'posted_at' => '2026-01-01']);
+
+        $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
+        $this->assertStringContainsString('/our-stories/seo-story', $xml);
+        $this->assertStringContainsString('/careers/agronomist', $xml);
+        $this->assertStringNotContainsString('/admin', $xml);
+
+        $this->get('/')->assertSee('application/ld+json', false)->assertSee('"@type":"Organization"', false)->assertSee('twitter:title', false)->assertSee('index, follow', false);
+        $this->get('/our-stories/seo-story')->assertSee('"@type":"Article"', false)->assertSee('BreadcrumbList', false)->assertSee('article:published_time', false);
+        $this->get('/careers/agronomist')->assertSee('"@type":"JobPosting"', false)->assertSee('FULL_TIME', false);
+        $job->forceFill(['is_open' => false])->save();
+        $this->get('/careers/agronomist')->assertSee('noindex', false);
+
+        config(['agroharvest.seo.analytics_id' => 'G-TEST12345', 'agroharvest.seo.verification' => 'abc123']);
+        $this->get('/')->assertSee('googletagmanager.com/gtag/js?id=G-TEST12345', false)->assertSee('google-site-verification', false);
+    }
 }

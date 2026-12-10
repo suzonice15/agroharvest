@@ -17,6 +17,7 @@
                         @else
                             <input id="{{ $id }}" name="{{ $id }}" type="text" value="{{ old($id, config('agroharvest.'.$f['key'])) }}" class="field">
                         @endif
+                        @if(!empty($f['help']))<p class="mt-1.5 text-xs text-ink/55">{{ $f['help'] }}</p>@endif
                     </div>
                 @endforeach
             </div>

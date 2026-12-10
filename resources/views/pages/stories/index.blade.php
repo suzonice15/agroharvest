@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Our Stories')
-@section('description', 'Farmer success stories, innovation features and insights from the field — Our Stories from Agro Harvest.')
+@section('title', t('stories.seo_title'))
+@section('description', t('stories.seo_description'))
 @section('hero', 'dark')
 @section('og_image', 'woman-planting')
 
 @section('content')
-<x-page-hero eyebrow="Our Stories" title="Stories from the people who feed the world" text="Farmer journeys, field innovation and ideas worth sharing." image="woman-planting" alt="A farmer planting seedlings in a field" />
+<x-page-hero :eyebrow="t('stories.hero_eyebrow')" :title="t('stories.hero_title')" :text="t('stories.hero_text')" :image="t('stories.hero_image')" alt="" />
 <section class="section">
     <div class="container-x">
         <x-filter-tabs :items="config('agroharvest.story_categories')" :current="$category" route="stories.index" allLabel="All Stories" />
@@ -24,5 +24,5 @@
         @endif
     </div>
 </section>
-<x-cta-band title="Have a story to share?" text="We love hearing from growers, partners and team members." label="Contact Us" />
+<x-cta-band :title="t('stories.cta_title')" :text="t('stories.cta_text')" label="Contact Us" />
 @endsection
