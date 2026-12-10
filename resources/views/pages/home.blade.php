@@ -4,18 +4,18 @@
 @section('hero', 'dark')
 
 @section('content')
-@php $heroSlides = [['sunset-wheat', 'Golden wheat field at sunset'], ['crop-rows', 'Rows of crops stretching toward the horizon'], ['green-fields-dusk', 'Green farmland under a colourful evening sky']]; @endphp
+@php $heroSlides = [['slider1', 'A farmer holding a basin of golden corn cobs, seen from above'], ['slider2', 'A woman tossing corn cobs from a huge harvest pile under a blue sky'], ['slider3', 'A farmer inspecting tall green maize in his field']]; @endphp
 
 {{-- HERO --}}
 <section class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-forest-950 text-white" aria-labelledby="hero-title">
     @foreach($heroSlides as $i => [$img, $alt])
-        <div class="hero-slide absolute inset-0 -z-20 {{ $i === 0 ? 'is-active' : '' }}"><x-img :name="$img" :alt="$alt" :eager="$i === 0" sizes="100vw" /></div>
+        <div class="hero-slide absolute inset-0 -z-20 {{ $i === 0 ? 'is-active' : '' }}"><img src="{{ asset('images/slider/'.$img.'-lg.jpg') }}" alt="{{ $alt }}" class="h-full w-full object-cover" @if($i === 0) fetchpriority="high" @else loading="lazy" @endif></div>
     @endforeach
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/85 via-forest-950/30 to-forest-950/40"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/95 via-forest-950/65 to-forest-950/55"></div>
 
     <div class="container-x pb-20 pt-40 sm:pb-28">
-        <p class="eyebrow rise !text-leaf-400" style="--d:100ms">Agriculture · Innovation · Quality</p>
-        <h1 id="hero-title" class="display-xl rise max-w-5xl" style="--d:250ms">Growing a <em class="font-normal text-leaf-400">Better</em> Tomorrow</h1>
+        <p class="eyebrow rise !text-white" style="--d:100ms">Agriculture · Innovation · Quality</p>
+        <h1 id="hero-title" class="display-xl rise max-w-5xl" style="--d:250ms">Growing a <span class="text-leaf-400 drop-shadow">Better</span> Tomorrow</h1>
         <p class="rise mt-7 max-w-xl text-lg text-white/85 sm:text-xl" style="--d:450ms">We partner with farmers through innovation, sustainable practice and uncompromising quality — from the first seed to the final harvest.</p>
         <div class="rise mt-10 flex flex-wrap gap-4" style="--d:650ms">
             <a href="{{ route('about') }}" class="btn btn-primary">Discover Agro Harvest</a>
@@ -55,7 +55,7 @@
         <div class="mt-14 grid gap-px overflow-hidden rounded-2xl bg-sand-200 sm:grid-cols-2 lg:grid-cols-4">
             @foreach([['Seeds & Planting', 'Vigorous, traceable varieties for strong stands.', 'seeds'], ['Crop Solutions', 'Protection and nutrition tuned to every stage.', 'crop-solutions'], ['Farming Technology', 'Precision irrigation, sensing and aerial insight.', 'farming-technology'], ['Advisory Services', 'Agronomists and training alongside you.', 'advisory-services']] as $n => [$t, $d, $k])
                 <a href="{{ route('products.index', ['category' => $k]) }}" class="reveal group bg-white p-8 transition hover:bg-forest-900 hover:text-white" style="--d:{{ $n * 100 }}ms">
-                    <span class="font-display text-5xl font-light text-leaf-500">0{{ $n + 1 }}</span>
+                    <span class="font-display text-5xl font-semibold text-leaf-500">0{{ $n + 1 }}</span>
                     <h3 class="mt-10 text-2xl">{{ $t }}</h3>
                     <p class="mt-3 text-sm text-ink/65 group-hover:text-white/75">{{ $d }}</p>
                 </a>

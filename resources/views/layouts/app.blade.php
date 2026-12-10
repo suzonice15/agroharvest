@@ -21,7 +21,7 @@
     <meta property="og:image" content="{{ $ogImage }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0f2e1d">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
     <script>document.documentElement.classList.remove('no-js')</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')

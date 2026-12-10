@@ -23,8 +23,8 @@
 
 <section id="mission" class="section bg-forest-900 text-white">
     <div class="container-x grid gap-16 md:grid-cols-2">
-        <div class="reveal"><p class="eyebrow !text-leaf-400">Our Mission</p><p class="font-display text-3xl font-light leading-snug sm:text-4xl">{{ config('agroharvest.mission') }}</p></div>
-        <div class="reveal" style="--d:150ms"><p class="eyebrow !text-leaf-400">Our Vision</p><p class="font-display text-3xl font-light leading-snug sm:text-4xl">{{ config('agroharvest.vision') }}</p></div>
+        <div class="reveal"><p class="eyebrow !text-leaf-400">Our Mission</p><p class="font-display text-3xl font-semibold leading-snug sm:text-4xl">{{ config('agroharvest.mission') }}</p></div>
+        <div class="reveal" style="--d:150ms"><p class="eyebrow !text-leaf-400">Our Vision</p><p class="font-display text-3xl font-semibold leading-snug sm:text-4xl">{{ config('agroharvest.vision') }}</p></div>
     </div>
 </section>
 

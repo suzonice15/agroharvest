@@ -31,9 +31,8 @@
         : 'bg-white/95 text-forest-900 shadow-sm backdrop-blur';
 @endphp
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 {{ $base }} group/h">
-    <div class="container-x flex h-20 items-center justify-between gap-6">
-        <div class="hidden group-data-[scrolled]/h:block {{ $transparent ? '' : '!block' }}"><x-logo /></div>
-        @if($transparent)<div class="group-data-[scrolled]/h:hidden"><x-logo light /></div>@endif
+    <div class="container-x flex h-20 items-center sm:h-24 justify-between gap-6">
+        <x-logo />
 
         <nav class="hidden xl:block" aria-label="Main">
             <ul class="flex items-center gap-1">

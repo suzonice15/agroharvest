@@ -15,7 +15,7 @@
 <section class="section">
     <div class="container-x grid gap-14 lg:grid-cols-12">
         <div class="prose-ah lg:col-span-7">
-            <p class="!text-2xl !font-light text-forest-900 font-display">{{ $job->summary }}</p>
+            <p class="!text-2xl !font-semibold text-forest-900 font-display">{{ $job->summary }}</p>
             <h2>Responsibilities</h2>
             <ul class="mb-8 list-disc space-y-2 pl-5 text-lg text-ink/80">@foreach($job->responsibilities as $r)<li>{{ $r }}</li>@endforeach</ul>
             <h2>Requirements</h2>
