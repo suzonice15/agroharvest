@@ -31,12 +31,11 @@ return [
 
     'resources' => [
         'stories' => [
-            'model' => \App\Models\Story::class, 'label' => 'Stories', 'singular' => 'Story', 'icon' => 'book',
+            'slug_from' => 'title', 'model' => \App\Models\Story::class, 'label' => 'Stories', 'singular' => 'Story', 'icon' => 'book',
             'order' => ['published_at', 'desc'], 'actions' => $full, 'public' => 'stories.show', 'search' => ['title'],
             'columns' => ['image' => 'Image', 'title' => 'Title', 'category' => 'Category', 'published_at' => 'Published', 'is_featured' => 'Featured'],
             'fields' => [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:200'],
-                ['name' => 'slug', 'label' => 'URL slug', 'type' => 'text', 'rules' => 'nullable|alpha_dash|max:200', 'help' => 'Leave empty to generate from the title.'],
                 ['name' => 'category', 'label' => 'Category', 'type' => 'select', 'options' => 'config:agroharvest.story_categories', 'quick_add' => 'story_categories', 'rules' => 'required'],
                 ['name' => 'excerpt', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
                 ['name' => 'body', 'label' => 'Story content', 'type' => 'richtext', 'rules' => 'required|string'],
@@ -49,12 +48,11 @@ return [
         ],
 
         'news' => [
-            'model' => \App\Models\NewsArticle::class, 'label' => 'News', 'singular' => 'News article', 'icon' => 'news',
+            'slug_from' => 'title', 'model' => \App\Models\NewsArticle::class, 'label' => 'News', 'singular' => 'News article', 'icon' => 'news',
             'order' => ['published_at', 'desc'], 'actions' => $full, 'public' => 'news.show', 'search' => ['title'],
             'columns' => ['image' => 'Image', 'title' => 'Title', 'category' => 'Type', 'published_at' => 'Published'],
             'fields' => [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:200'],
-                ['name' => 'slug', 'label' => 'URL slug', 'type' => 'text', 'rules' => 'nullable|alpha_dash|max:200', 'help' => 'Leave empty to generate from the title.'],
                 ['name' => 'category', 'label' => 'Type', 'type' => 'select', 'options' => 'config:agroharvest.news_categories', 'quick_add' => 'news_categories', 'rules' => 'required'],
                 ['name' => 'excerpt', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
                 ['name' => 'body', 'label' => 'Article content', 'type' => 'richtext', 'rules' => 'required|string'],
@@ -64,12 +62,11 @@ return [
         ],
 
         'products' => [
-            'model' => \App\Models\Product::class, 'label' => 'Products & Services', 'singular' => 'Product', 'icon' => 'box',
+            'slug_from' => 'name', 'model' => \App\Models\Product::class, 'label' => 'Products & Services', 'singular' => 'Product', 'icon' => 'box',
             'order' => ['sort', 'asc'], 'actions' => $full, 'public' => 'products.show', 'search' => ['name'],
             'columns' => ['image' => 'Image', 'name' => 'Name', 'category' => 'Category', 'is_featured' => 'Featured', 'sort' => 'Order'],
             'fields' => [
                 ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'rules' => 'required|string|max:200'],
-                ['name' => 'slug', 'label' => 'URL slug', 'type' => 'text', 'rules' => 'nullable|alpha_dash|max:200', 'help' => 'Leave empty to generate from the name.'],
                 ['name' => 'category', 'label' => 'Category', 'type' => 'select', 'options' => 'config:agroharvest.product_categories', 'quick_add' => 'product_categories', 'rules' => 'required'],
                 ['name' => 'summary', 'label' => 'Short summary', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:300'],
                 ['name' => 'description', 'label' => 'Full description', 'type' => 'richtext', 'rules' => 'required|string'],
@@ -81,12 +78,11 @@ return [
         ],
 
         'jobs' => [
-            'model' => \App\Models\JobOpening::class, 'label' => 'Job openings', 'singular' => 'Job opening', 'icon' => 'briefcase',
+            'slug_from' => 'title', 'model' => \App\Models\JobOpening::class, 'label' => 'Job openings', 'singular' => 'Job opening', 'icon' => 'briefcase',
             'order' => ['posted_at', 'desc'], 'actions' => $full, 'public' => 'careers.show', 'search' => ['title'],
             'columns' => ['title' => 'Title', 'department' => 'Department', 'type' => 'Type', 'is_open' => 'Open', 'posted_at' => 'Posted'],
             'fields' => [
                 ['name' => 'title', 'label' => 'Job title', 'type' => 'text', 'rules' => 'required|string|max:200'],
-                ['name' => 'slug', 'label' => 'URL slug', 'type' => 'text', 'rules' => 'nullable|alpha_dash|max:200', 'help' => 'Leave empty to generate from the title.'],
                 ['name' => 'department', 'label' => 'Department', 'type' => 'text', 'rules' => 'required|string|max:60'],
                 ['name' => 'location', 'label' => 'Location', 'type' => 'text', 'rules' => 'required|string|max:80'],
                 ['name' => 'type', 'label' => 'Employment type', 'type' => 'select', 'options' => 'config:agroharvest.job_types', 'quick_add' => 'job_types', 'rules' => 'required'],

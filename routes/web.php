@@ -38,7 +38,7 @@ Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsle
 Route::get('/robots.txt', [SeoController::class, 'robots']);
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap']);
 
-/* ---------- Install helpers: /migrate  /seed  /clear  (all need ?token=...  (need SETUP_TOKEN in .env) ---------- */
+/* ---------- Install helpers: /migrate  /seed  /clear  (/migrate and /seed need ?token=... = SETUP_TOKEN in .env; /clear needs nothing) ---------- */
 Route::get('/migrate', [SetupController::class, 'migrate'])->middleware('throttle:10,1');
 Route::get('/seed', [SetupController::class, 'seed'])->middleware('throttle:10,1');
 Route::get('/clear', [SetupController::class, 'clear'])->middleware('throttle:10,1');

@@ -249,8 +249,10 @@ class ResourceController extends Controller
         if (array_key_exists('password', $data) && ! $data['password']) {
             unset($data['password']); // empty = keep the current one
         }
-        if (array_key_exists('slug', $data)) {
-            $data['slug'] = $this->uniqueSlug($def['model'], $data['slug'] ?: ($data['title'] ?? $data['name']), $model);
+        // URL slug is never typed by hand: created once from the title/name (my-title, my-title-1 …)
+        // and then kept, so links already shared or indexed keep working after edits.
+        if (isset($def['slug_from']) && ! $model->exists) {
+            $data['slug'] = $this->uniqueSlug($def['model'], (string) ($data[$def['slug_from']] ?? ''), $model);
         }
         if (isset($data['suffix']) === false && array_key_exists('suffix', $data)) {
             $data['suffix'] = '';
@@ -300,7 +302,7 @@ class ResourceController extends Controller
 
     private function uniqueSlug(string $modelClass, string $base, Model $current): string
     {
-        $slug = Str::slug($base) ?: 'item';
+        $slug = Str::slug($base) ?: 'item-'.Str::lower(Str::random(6)); // e.g. titles with no latin letters
         $candidate = $slug;
         $i = 1; // same slug already used => my-title-1, my-title-2 …
         while ($modelClass::withTrashed()->where('slug', $candidate)->when($current->exists, fn ($q) => $q->where('id', '!=', $current->id))->exists()) {

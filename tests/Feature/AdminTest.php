@@ -250,7 +250,7 @@ class AdminTest extends TestCase
         $this->get('/seed?token=wrong')->assertNotFound();
         $this->get('/migrate?token=secret-123')->assertOk()->assertSee('migrate finished');
         $this->get('/seed?token=secret-123')->assertOk()->assertSee('db:seed finished');
-        $this->get('/clear')->assertNotFound();
+        $this->get('/clear')->assertOk()->assertSee('optimize:clear finished'); // no token needed
         $this->get('/clear?token=secret-123')->assertOk()->assertSee('optimize:clear finished');
     }
 
@@ -294,9 +294,14 @@ class AdminTest extends TestCase
         $this->post('/admin/stories', $p);
         $this->post('/admin/stories', $p);
         $this->assertSame(['same-title', 'same-title-1', 'same-title-2'], Story::orderBy('id')->pluck('slug')->all());
-        // typing an existing slug by hand is also made unique
+        // a slug sent by hand is ignored; editing the title keeps the URL stable
         $this->post('/admin/stories', ['title' => 'Other', 'slug' => 'same-title'] + $p);
-        $this->assertTrue(Story::where('slug', 'same-title-3')->exists());
+        $this->assertTrue(Story::where('slug', 'other')->exists());
+        $first = Story::firstWhere('slug', 'same-title');
+        $this->put("/admin/stories/{$first->id}", ['title' => 'Brand New Title'] + $p);
+        $this->assertSame('same-title', $first->fresh()->slug);
+        $this->post('/admin/stories', ['title' => 'বাংলা শিরোনাম'] + $p);
+        $this->assertNotSame('', Story::where('title', 'বাংলা শিরোনাম')->value('slug') ?? ''); // never empty
 
         // "+" button next to the category dropdown
         $this->postJson('/admin/story_categories/quick-add', ['label' => 'Field Days'])->assertOk()->assertJson(['key' => 'field-days', 'label' => 'Field Days']);

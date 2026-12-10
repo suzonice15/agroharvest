@@ -18,7 +18,7 @@ return [
             'Upload a cover image (recommended 1600 × 1000 px) or choose one from the library.',
             'Tick "Show as featured" to place it in the big featured slot, then click Create story.',
         ],
-        'tips' => ['Leave the URL slug empty — it is created from the title.', 'The newest featured story is the large one on the homepage.'],
+        'tips' => ['The web address (URL) is created automatically from the title and stays the same when you edit.', 'The newest featured story is the large one on the homepage.'],
     ],
     'news' => [
         'where' => 'Newsroom page, its detail pages and the homepage news strip.',

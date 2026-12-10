@@ -12,7 +12,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // t(), th(), trich() page-text helpers. Loaded here too so the site works even if
+        // `composer dump-autoload` was not run on the server after uploading.
+        require_once app_path('Support/helpers.php');
     }
 
     public function boot(): void

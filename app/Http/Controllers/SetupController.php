@@ -24,13 +24,13 @@ class SetupController extends Controller
     /** Clears cache, config, route and compiled-view caches. */
     public function clear(Request $request)
     {
-        return $this->run($request, 'optimize:clear', false);
+        return $this->run($request, 'optimize:clear', false, false); // harmless, so no token needed
     }
 
-    private function run(Request $request, string $command, bool $force = true)
+    private function run(Request $request, string $command, bool $force = true, bool $needsToken = true)
     {
         $token = (string) config('app.setup_token');
-        abort_if($token === '' || ! hash_equals($token, (string) $request->query('token')), 404);
+        abort_if($needsToken && ($token === '' || ! hash_equals($token, (string) $request->query('token'))), 404);
 
         $code = Artisan::call($command, $force ? ['--force' => true] : []);
 
