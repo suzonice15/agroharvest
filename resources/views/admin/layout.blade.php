@@ -47,6 +47,14 @@
                     </div>
                 @endif
             @endforeach
+            <div>
+                <p class="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold-400/80">Site</p>
+                @if($me->allows('content'))<a href="{{ route('admin.content') }}" class="{{ $link(request()->routeIs('admin.content*')) }}"><x-admin.icon name="edit" class="{{ $ico(request()->routeIs('admin.content*')) }}" />Page content</a>@endif
+                @if($me->allows('visitors'))<a href="{{ route('admin.visitors') }}" class="{{ $link(request()->routeIs('admin.visitors')) }}"><x-admin.icon name="eye" class="{{ $ico(request()->routeIs('admin.visitors')) }}" />Visitors</a>@endif
+                @if($me->allows('settings'))<a href="{{ route('admin.settings') }}" class="{{ $link(request()->routeIs('admin.settings')) }}"><x-admin.icon name="settings" class="{{ $ico(request()->routeIs('admin.settings')) }}" />Site settings</a>@endif
+                <a href="{{ route('admin.guide') }}" class="{{ $link(request()->routeIs('admin.guide')) }}"><x-admin.icon name="help" class="{{ $ico(request()->routeIs('admin.guide')) }}" />User guide</a>
+                <a href="{{ route('admin.account') }}" class="{{ $link(request()->routeIs('admin.account')) }}"><x-admin.icon name="user" class="{{ $ico(request()->routeIs('admin.account')) }}" />My account</a>
+            </div>
             @if($me->allows('inode'))
                 @php $inodeLinks = ['dashboard' => ['Inode Dashboard', 'chart'], 'analysis' => ['Folder Analysis', 'target'], 'explorer' => ['File Explorer', 'file'], 'large' => ['Large Inode Directories', 'box'], 'cleanup' => ['Cleanup Recommendations', 'trash'], 'unused' => ['Unused Images', 'image'], 'history' => ['Scan History', 'book'], 'settings' => ['Settings', 'settings']]; @endphp
                 <div>
@@ -57,14 +65,6 @@
                     @endforeach
                 </div>
             @endif
-            <div>
-                <p class="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold-400/80">Site</p>
-                @if($me->allows('content'))<a href="{{ route('admin.content') }}" class="{{ $link(request()->routeIs('admin.content*')) }}"><x-admin.icon name="edit" class="{{ $ico(request()->routeIs('admin.content*')) }}" />Page content</a>@endif
-                @if($me->allows('visitors'))<a href="{{ route('admin.visitors') }}" class="{{ $link(request()->routeIs('admin.visitors')) }}"><x-admin.icon name="eye" class="{{ $ico(request()->routeIs('admin.visitors')) }}" />Visitors</a>@endif
-                @if($me->allows('settings'))<a href="{{ route('admin.settings') }}" class="{{ $link(request()->routeIs('admin.settings')) }}"><x-admin.icon name="settings" class="{{ $ico(request()->routeIs('admin.settings')) }}" />Site settings</a>@endif
-                <a href="{{ route('admin.guide') }}" class="{{ $link(request()->routeIs('admin.guide')) }}"><x-admin.icon name="help" class="{{ $ico(request()->routeIs('admin.guide')) }}" />User guide</a>
-                <a href="{{ route('admin.account') }}" class="{{ $link(request()->routeIs('admin.account')) }}"><x-admin.icon name="user" class="{{ $ico(request()->routeIs('admin.account')) }}" />My account</a>
-            </div>
         </nav>
     </aside>
 

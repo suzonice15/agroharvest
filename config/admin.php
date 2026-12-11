@@ -23,7 +23,6 @@ return [
     'groups' => [
         'Content' => ['stories', 'news', 'products'],
         'Homepage & About' => ['slides', 'stats', 'team', 'values'],
-        'Sustainability' => ['pillars', 'goals'],
         'Inbox' => ['messages', 'subscribers'],
         'Dropdown lists' => ['story_categories', 'news_categories', 'product_categories'],
         'Users & access' => ['users', 'roles'],
@@ -114,19 +113,6 @@ return [
         ],
 
         'values' => ['group' => 'value', 'label' => 'Company values', 'singular' => 'Value', 'icon' => 'heart'] + ['model' => \App\Models\ContentItem::class, 'order' => ['sort', 'asc'], 'actions' => $full, 'columns' => ['title' => 'Title', 'text' => 'Text', 'sort' => 'Order'], 'fields' => [
-            ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:120'],
-            ['name' => 'text', 'label' => 'Description', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:500'],
-            ['name' => 'sort', 'label' => 'Display order', 'type' => 'number', 'rules' => 'nullable|integer|min:0', 'default' => 0],
-        ]],
-
-        'pillars' => ['group' => 'pillar', 'label' => 'Sustainability pillars', 'singular' => 'Pillar', 'icon' => 'leaf'] + ['model' => \App\Models\ContentItem::class, 'order' => ['sort', 'asc'], 'actions' => $full, 'columns' => ['image' => 'Image', 'title' => 'Title', 'sort' => 'Order'], 'fields' => [
-            ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:120'],
-            ['name' => 'text', 'label' => 'Description', 'type' => 'textarea', 'rows' => 4, 'rules' => 'required|string|max:600'],
-            ['name' => 'image', 'label' => 'Image', 'type' => 'image', 'rules' => 'required', 'size' => '1200 × 800 px (landscape, 3:2)', 'min' => [900, 600]],
-            ['name' => 'sort', 'label' => 'Display order', 'type' => 'number', 'rules' => 'nullable|integer|min:0', 'default' => 0],
-        ]],
-
-        'goals' => ['group' => 'goal', 'label' => 'Sustainability goals', 'singular' => 'Goal', 'icon' => 'target'] + ['model' => \App\Models\ContentItem::class, 'order' => ['sort', 'asc'], 'actions' => $full, 'columns' => ['title' => 'Title', 'text' => 'Text', 'sort' => 'Order'], 'fields' => [
             ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'rules' => 'required|string|max:120'],
             ['name' => 'text', 'label' => 'Description', 'type' => 'textarea', 'rows' => 3, 'rules' => 'required|string|max:500'],
             ['name' => 'sort', 'label' => 'Display order', 'type' => 'number', 'rules' => 'nullable|integer|min:0', 'default' => 0],

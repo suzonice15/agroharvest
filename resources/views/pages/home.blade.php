@@ -14,7 +14,7 @@
     @endforelse
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/95 via-forest-950/65 to-forest-950/55"></div>
 
-    <div class="container-x pb-20 pt-32 sm:pb-28">
+    <div class="container-x pb-20 pt-20 sm:pb-28">
         <p class="eyebrow rise !text-white" style="--d:100ms">{{ t('home.hero_eyebrow') }}</p>
         <h1 id="hero-title" class="display-xl rise max-w-5xl" style="--d:250ms">{{ th('home.hero_title') }}</h1>
         <p class="rise mt-7 max-w-xl text-lg text-white/85 sm:text-xl" style="--d:450ms">{{ t('home.hero_text') }}</p>

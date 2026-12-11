@@ -131,7 +131,7 @@ class DatabaseSeeder extends Seeder
         }
 
         \App\Models\Role::firstOrCreate(['slug' => 'admin'], ['name' => 'Administrator', 'description' => 'Full access to everything, including users and roles.']);
-        $content = ['stories', 'news', 'products', 'slides', 'stats', 'team', 'values', 'pillars', 'goals'];
+        $content = ['stories', 'news', 'products', 'slides', 'stats', 'team', 'values'];
         \App\Models\Role::firstOrCreate(['slug' => 'editor'], [
             'name' => 'Content editor',
             'description' => 'Writes and edits website content. Cannot manage users, settings or delete messages.',

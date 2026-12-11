@@ -56,18 +56,6 @@ return [
         'steps' => ['Click "Add value".', 'Enter a short title and a one or two sentence description.'],
         'tips' => [],
     ],
-    'pillars' => [
-        'where' => 'The pillar sections (with images) on the Sustainability page.',
-        'url' => 'sustainability',
-        'steps' => ['Click "Add pillar".', 'Enter title, description and upload an image (1200 × 800 px).', 'Pillars alternate image left / right automatically.'],
-        'tips' => [],
-    ],
-    'goals' => [
-        'where' => 'The goals list on the Sustainability page.',
-        'url' => 'sustainability',
-        'steps' => ['Click "Add goal".', 'Enter a title and a short description.'],
-        'tips' => [],
-    ],
     'messages' => [
         'where' => 'Nothing is public. Messages sent through the Contact page land here.',
         'url' => 'contact',
