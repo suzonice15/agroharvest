@@ -59,6 +59,35 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('account', [Admin\AccountController::class, 'edit'])->name('account');
         Route::put('account', [Admin\AccountController::class, 'update'])->name('account.update');
 
+        Route::prefix('inode')->name('inode.')->group(function () {
+            $m = Admin\InodeManagerController::class;
+            $u = Admin\UnusedImageController::class;
+            Route::middleware('inode:view')->group(function () use ($m, $u) {
+                Route::get('/', [$m, 'dashboard'])->name('dashboard');
+                Route::get('analysis', [$m, 'analysis'])->name('analysis');
+                Route::get('analysis/children', [$m, 'analysisChildren'])->name('analysis.children');
+                Route::get('explorer', [$m, 'explorer'])->name('explorer');
+                Route::post('explorer/quick', [$m, 'explorerQuick'])->name('explorer.quick');
+                Route::get('large', [$m, 'large'])->name('large');
+                Route::get('cleanup', [$m, 'cleanup'])->name('cleanup');
+                Route::get('cleanup/data', [$m, 'cleanupData'])->name('cleanup.data');
+                Route::get('history', [$m, 'history'])->name('history');
+                Route::get('unused', [$u, 'index'])->name('unused');
+                Route::get('unused/data', [$u, 'data'])->name('unused.data');
+                Route::get('settings', [$m, 'settings'])->name('settings');
+                Route::post('scan/tick', [$m, 'scanTick'])->name('scan.tick');
+            });
+            Route::middleware('inode:edit')->group(function () use ($m) {
+                Route::post('settings', [$m, 'settingsUpdate'])->name('settings.update');
+                Route::post('scan/start', [$m, 'scanStart'])->name('scan.start');
+                Route::post('scan/cancel', [$m, 'scanCancel'])->name('scan.cancel');
+            });
+            Route::middleware('inode:delete')->group(function () use ($m, $u) {
+                Route::post('cleanup/run', [$m, 'cleanupRun'])->name('cleanup.run');
+                Route::post('unused/delete', [$u, 'destroy'])->name('unused.delete');
+            });
+        });
+
         Route::controller(Admin\ResourceController::class)->prefix('{resource}')->group(function () {
             Route::get('/', 'index')->name('resource.index');
             Route::get('export', 'export')->name('resource.export');

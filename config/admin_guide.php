@@ -128,6 +128,12 @@ return [
         'steps' => ['Open Page content and pick a page tab (for example "Home page").', 'Change any text box or picture. Each box is named after the place it appears, such as "Hero · big headline".', 'Wrap a word in *stars* in a headline to colour it green, for example Growing a *Better* Tomorrow.', 'Click Save changes and open the page to see it.', 'Texts for stories, products, jobs, team and so on are edited in their own menus; the "Google title/description" boxes control search-result text.'],
         'tips' => ['Clear a box and save to go back to the original text.', 'Picture boxes show the recommended size.'],
     ],
+    'inode' => [
+        'where' => 'Nothing is public. Counts the files and folders (inodes) of this website so you can stay under the hosting limit.',
+        'url' => null,
+        'steps' => ['Open Inode Manager → Inode Dashboard and press "Full Project Scan".', 'Use Folder Analysis and File Explorer to find which folders hold the most files.', 'Use Cleanup Recommendations (old logs, cache, temp files) and Unused Images to free inodes. Every deletion asks for confirmation and is logged in Scan History.', 'Type the inode limit from cPanel into Settings to see the usage percentage.'],
+        'tips' => ['View = see reports, Edit = start scans and change settings, Delete = run cleanups and delete unused images.', 'Application code, .env, uploads and the database are never offered for deletion in Cleanup Recommendations.', 'Automatic scans need the Laravel scheduler cron on the hosting.'],
+    ],
     'visitors' => [
         'where' => 'Nothing is public. Shows how many people visit your website.',
         'url' => null,

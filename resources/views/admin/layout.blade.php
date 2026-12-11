@@ -8,6 +8,7 @@
     <title>@yield('title', 'Dashboard') · Agro Harvest Admin</title>
     <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('head')
 </head>
 <body class="bg-mist-50 text-ink">
 @php
@@ -46,6 +47,16 @@
                     </div>
                 @endif
             @endforeach
+            @if($me->allows('inode'))
+                @php $inodeLinks = ['dashboard' => ['Inode Dashboard', 'chart'], 'analysis' => ['Folder Analysis', 'target'], 'explorer' => ['File Explorer', 'file'], 'large' => ['Large Inode Directories', 'box'], 'cleanup' => ['Cleanup Recommendations', 'trash'], 'unused' => ['Unused Images', 'image'], 'history' => ['Scan History', 'book'], 'settings' => ['Settings', 'settings']]; @endphp
+                <div>
+                    <p class="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold-400/80">Inode Manager</p>
+                    @foreach($inodeLinks as $r => [$label, $icon])
+                        @php $on = request()->routeIs('admin.inode.'.$r.'*'); @endphp
+                        <a href="{{ route('admin.inode.'.$r) }}" class="{{ $link($on) }}"><x-admin.icon :name="$icon" class="{{ $ico($on) }}" />{{ $label }}</a>
+                    @endforeach
+                </div>
+            @endif
             <div>
                 <p class="mb-1.5 px-3 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold-400/80">Site</p>
                 @if($me->allows('content'))<a href="{{ route('admin.content') }}" class="{{ $link(request()->routeIs('admin.content*')) }}"><x-admin.icon name="edit" class="{{ $ico(request()->routeIs('admin.content*')) }}" />Page content</a>@endif
@@ -78,5 +89,6 @@
 </div>
 @if(session('status'))<div data-toast role="status" class="bg-forest-900 text-white"><x-admin.icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-gold-400" /><span>{{ session('status') }}</span><button type="button" class="ml-2 cursor-pointer text-white/60 hover:text-white" aria-label="Dismiss">✕</button></div>@endif
 @if(session('error'))<div data-toast role="alert" class="bg-red-600 text-white"><x-admin.icon name="alert" class="mt-0.5 h-5 w-5 shrink-0" /><span>{{ session('error') }}</span><button type="button" class="ml-2 cursor-pointer text-white/70 hover:text-white" aria-label="Dismiss">✕</button></div>@endif
+@stack('scripts')
 </body>
 </html>
