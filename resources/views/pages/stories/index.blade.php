@@ -5,7 +5,7 @@
 @section('og_image', 'woman-planting')
 
 @section('content')
-<x-page-hero :eyebrow="t('stories.hero_eyebrow')" :title="t('stories.hero_title')" :text="t('stories.hero_text')" :image="t('stories.hero_image')" alt="" />
+<x-page-hero :eyebrow="t('stories.hero_eyebrow')" :title="t('stories.hero_title')" :text="t('stories.hero_text')" :image="t('stories.hero_image')" :images="[t('stories.hero_image'), t('stories.hero_image2'), t('stories.hero_image3'), t('stories.hero_image4')]" alt="" />
 <section class="section">
     <div class="container-x">
         <x-filter-tabs :items="config('agroharvest.story_categories')" :current="$category" route="stories.index" allLabel="All" />

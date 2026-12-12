@@ -330,3 +330,16 @@ document.addEventListener('click', (e) => {
         }
     });
 });
+
+
+/* ---------- Page banner carousel (2+ images slide automatically) ---------- */
+document.querySelectorAll('[data-hero-carousel]').forEach((box) => {
+    const slides = [...box.querySelectorAll('[data-slide]')];
+    if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+        slides[i].classList.replace('opacity-100', 'opacity-0');
+        i = (i + 1) % slides.length;
+        slides[i].classList.replace('opacity-0', 'opacity-100');
+    }, Number(box.dataset.interval) || 5000);
+});

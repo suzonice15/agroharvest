@@ -86,6 +86,9 @@
                             @foreach($lib as $k => $label)<option value="{{ $k }}" data-url="{{ \App\Support\Img::url($k, true) }}" @selected($value === $k)>{{ $label }}</option>@endforeach
                         </select>
                     </div>
+                    @if(!empty($field['removable']) && $value)
+                        <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-red-700"><input type="checkbox" name="{{ $n }}_remove" value="1" class="h-4 w-4 rounded border-sand-400 text-red-600">Remove this image</label>
+                    @endif
                 </div>
             </div>
         @else

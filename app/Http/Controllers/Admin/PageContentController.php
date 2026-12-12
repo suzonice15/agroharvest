@@ -33,6 +33,7 @@ class PageContentController extends Controller
                 'rows' => $type === 'richtext' ? 12 : 3,
                 'size' => $type === 'image' ? $this->size($name) : null,
                 'min' => $type === 'image' ? [800, 500] : null,
+                'removable' => $type === 'image' && ($f[1] ?? '') === '',
                 'value' => Content::get("{$page}.{$name}"),
             ];
         }
@@ -49,6 +50,15 @@ class PageContentController extends Controller
             $type = $f[2] ?? 'text';
             $key = "t.{$page}.{$name}";
             $input = 'f_'.$name;
+
+            if ($type === 'image' && ($f[1] ?? '') === '' && $request->boolean($input.'_remove')) {
+                $old = config("agroharvest.t.{$page}.{$name}");
+                Setting::where('key', $key)->delete();
+                if ($old) {
+                    Img::deleteIfUnused($old);
+                }
+                continue;
+            }
 
             if ($type === 'image') {
                 $request->validate([$input.'_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192']]);

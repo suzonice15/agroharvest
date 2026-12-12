@@ -24,12 +24,13 @@
         ['label' => 'Contact Us', 'route' => 'contact', 'match' => 'contact', 'children' => []],
     ];
     // Solid menu bar: pictures start below it, never underneath
-    $base = 'bg-leaf-100 text-forest-900 shadow-sm border-b border-leaf-500/30';
+    // Seedway-style: light grey translucent bar, charcoal text, logo overhanging the bar
+    $base = 'bg-[#ecedee]/95 text-[#4f4a4c] backdrop-blur shadow-sm';
     $wa = trim((string) (config('agroharvest.contact.whatsapp') ?: config('agroharvest.contact.phone')));
     $waDigits = preg_replace('/\D+/', '', $wa);
 @endphp
-<header id="site-header" class="sticky top-0 z-50 {{ $base }} group/h">
-    <div class="container-x flex h-[3.75rem] items-center sm:h-20 justify-between gap-6">
+<header id="site-header" class="relative z-50 mt-3 sm:mt-5 {{ $base }} group/h">
+    <div class="container-x flex h-14 items-center justify-between gap-6 sm:h-20">
         <x-logo compact />
 
         <nav class="hidden xl:block" aria-label="Main">
@@ -39,7 +40,7 @@
                     <li class="relative" @if($item['children']) data-dropdown @endif>
                         <div class="flex items-center">
                             <a href="{{ route($item['route']) }}" @if($active) aria-current="page" @endif
-                               class="relative whitespace-nowrap px-2.5 py-2 text-[13px] font-semibold uppercase tracking-wide transition hover:text-leaf-600 after:absolute after:inset-x-2.5 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100 {{ $active ? 'after:scale-x-100' : '' }}">{{ $item['label'] }}</a>
+                               class="relative whitespace-nowrap px-2.5 py-2 text-[13px] font-medium uppercase tracking-wider transition hover:text-leaf-600 after:absolute after:inset-x-2.5 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100 {{ $active ? 'after:scale-x-100' : '' }}">{{ $item['label'] }}</a>
                             @if($item['children'])
                                 <button type="button" data-dropdown-btn aria-expanded="false" aria-label="Open {{ $item['label'] }} menu" class="-ml-2 cursor-pointer p-1">
                                     <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 4.5 4 4 4-4"/></svg>
@@ -76,7 +77,7 @@
         </div>
     </div>
 
-    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-3.75rem)] sm:max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-forest-900/10 bg-white text-forest-900 xl:hidden">
+    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-3.5rem)] sm:max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-forest-900/10 bg-white text-forest-900 xl:hidden">
         <ul class="container-x divide-y divide-forest-900/10 py-2">
             @foreach($nav as $item)
                 @php $active = request()->routeIs($item['match']); @endphp
