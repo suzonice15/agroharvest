@@ -94,17 +94,17 @@ return ['pages' => [
     ]],
 
     'contact' => ['label' => 'Contact page', 'url' => 'contact', 'fields' => [
-        'seo_title' => ['Browser / Google title', 'Contact'],
+        'seo_title' => ['Browser / Google title', 'Contact Us'],
         'seo_description' => ['Google description', 'Get in touch with Agro Harvest — questions about products, partnerships or media.', 'textarea'],
-        'hero_eyebrow' => ['Top banner · small line', 'Contact'],
-        'hero_title' => ['Top banner · headline', 'Let’s start a conversation'],
-        'hero_text' => ['Top banner · text', 'Questions about our products or partnerships? We’d love to hear from you.', 'textarea'],
-        'hero_image' => ['Top banner · image (landscape)', 'wheat-handshake', 'image'],
-        'info_title' => ['Contact box · title', 'Contact information'],
-        'info_note' => ['Contact box · small note (type - to hide it)', 'Placeholder details — to be replaced with official company contacts.'],
-        'form_title' => ['Form · title', 'Send us a message'],
-        'map_title' => ['Map box · title', 'Google Maps placeholder'],
-        'map_text' => ['Map box · text', 'Embed the office location here once the address is confirmed.', 'textarea'],
+        'hero_title' => ['Top banner · headline', 'Contact Us'],
+        'hero_text' => ['Top banner · text', 'We would be happy to assist you', 'textarea'],
+        'hero_image' => ['Top banner · image (landscape)', 'contact_us.jpeg', 'image'],
+        'side_kicker' => ['Right side · heading (light part)', 'Contact'],
+        'side_brand' => ['Right side · heading (bold part)', 'Agro Harvest'],
+        'side_intro' => ['Right side · introduction', 'We welcome your inquiries, feedback, and the opportunity to connect with you. Here are various ways to get in touch with us.', 'textarea'],
+        'info_title' => ['Right side · "Contact Information" title', 'Contact Information:'],
+        'form_button' => ['Form · button label', 'Send'],
+        'form_placeholder_message' => ['Form · message box hint', 'Write us'],
     ]],
 
     'stories' => ['label' => 'Agro Commodity page', 'url' => 'stories.index', 'fields' => [

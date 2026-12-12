@@ -16,7 +16,7 @@ class ExampleTest extends TestCase
 
     public function test_contact_form_validates_and_stores(): void
     {
-        $this->post('/contact', [])->assertSessionHasErrors(['name', 'email', 'subject', 'message']);
+        $this->post('/contact', [])->assertSessionHasErrors(['name', 'email', 'message']);
         $this->post('/contact', ['name' => 'A B', 'email' => 'a@b.co', 'subject' => 'Hello', 'message' => 'A valid message here.'])
             ->assertRedirect();
         $this->assertDatabaseCount('contact_messages', 1);

@@ -2,54 +2,65 @@
 @section('title', t('contact.seo_title'))
 @section('description', t('contact.seo_description'))
 @section('hero', 'dark')
-@section('og_image', 'wheat-handshake')
+@section('og_image', 'contact_us.jpeg')
 
 @section('content')
-@php $c = config('agroharvest.contact'); @endphp
-<x-page-hero :eyebrow="t('contact.hero_eyebrow')" :title="t('contact.hero_title')" :text="t('contact.hero_text')" :image="t('contact.hero_image')" alt="" />
+@php
+    $c = config('agroharvest.contact');
+    $email = trim((string) ($c['email'] ?? ''));
+    $rows = [
+        'Registered Address' => trim((string) ($c['registered_address'] ?? '')),
+        'Corporate Address' => trim((string) ($c['address'] ?? '')),
+        'Email' => $email,
+        'Phone' => trim((string) ($c['phone'] ?? '')),
+        'Opening hours' => trim((string) ($c['hours'] ?? '')),
+    ];
+    $map = trim((string) ($c['map_url'] ?? ''));
+@endphp
+<x-page-hero wave :title="t('contact.hero_title')" :text="t('contact.hero_text')" :image="t('contact.hero_image')" alt="" />
 
-<section class="section">
-    <div class="container-x grid gap-14 lg:grid-cols-12">
-        <div class="reveal lg:col-span-5">
-            <h2 class="display-md text-forest-900">{{ t('contact.info_title') }}</h2>
-            @if(trim(t('contact.info_note')) && t('contact.info_note') !== '-')<p class="mt-3 text-sm text-ink/55">{{ t('contact.info_note') }}</p>@endif
-            <dl class="mt-8 space-y-6">
-                <div><dt class="text-xs font-semibold uppercase tracking-[0.18em] text-leaf-600">Address</dt><dd class="mt-1 text-lg">{{ $c['address'] }}</dd></div>
-                <div><dt class="text-xs font-semibold uppercase tracking-[0.18em] text-leaf-600">Email</dt><dd class="mt-1 text-lg"><a href="mailto:{{ $c['email'] }}" class="hover:text-leaf-600">{{ $c['email'] }}</a></dd></div>
-                <div><dt class="text-xs font-semibold uppercase tracking-[0.18em] text-leaf-600">Phone</dt><dd class="mt-1 text-lg">{{ $c['phone'] }}</dd></div>
-                <div><dt class="text-xs font-semibold uppercase tracking-[0.18em] text-leaf-600">Hours</dt><dd class="mt-1 text-lg">{{ $c['hours'] }}</dd></div>
+<section class="relative -mt-6 overflow-hidden pb-20 sm:pb-28">
+    <div class="container-x grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+        <div id="contact-form" class="reveal rounded-3xl bg-white p-6 shadow-[0_20px_60px_-20px_rgba(15,60,35,0.25)] ring-1 ring-sand-200 sm:p-10">
+            @if(session('status'))<p role="status" class="mb-6 rounded-xl bg-leaf-100 p-4 text-forest-800">{{ session('status') }}</p>@endif
+            <form method="POST" action="{{ route('contact.store') }}" data-validate novalidate class="grid gap-5">
+                @csrf
+                <x-field name="name" label="Full Name" rules="required|min:2" autocomplete="name" />
+                <x-field name="phone" label="Phone" type="tel" rules="phone" autocomplete="tel" />
+                <x-field name="email" label="Email" type="email" rules="required|email" autocomplete="email" />
+                <x-field name="message" :label="t('contact.form_placeholder_message')" textarea :rows="5" rules="required|min:10" />
+                <div class="flex justify-end"><button type="submit" class="btn btn-primary !px-8">{{ t('contact.form_button') }} <span aria-hidden="true">→</span></button></div>
+            </form>
+        </div>
+
+        <div class="reveal" style="--d:150ms">
+            <h2 class="font-display text-3xl text-forest-900 sm:text-4xl"><span class="font-light text-leaf-600">{{ t('contact.side_kicker') }}</span> <span class="font-extrabold">{{ t('contact.side_brand') }}</span></h2>
+            <p class="mt-4 text-lg leading-relaxed text-ink/75">{{ t('contact.side_intro') }}</p>
+            <h3 class="mt-8 font-display text-2xl font-extrabold text-leaf-600">{{ t('contact.info_title') }}</h3>
+            <dl class="mt-5 space-y-5">
+                @foreach($rows as $label => $value)
+                    @if($value !== '')
+                        <div>
+                            <dt class="inline font-bold text-forest-900">{{ $label }}:</dt>
+                            <dd class="inline text-ink/80">
+                                @if($label === 'Email' && str_contains($value, '@'))<a href="mailto:{{ $value }}" class="underline decoration-leaf-500/50 underline-offset-2 hover:text-leaf-600">{{ $value }}</a>
+                                @elseif($label === 'Phone')<a href="tel:{{ preg_replace('/[^\d+]/', '', $value) }}" class="hover:text-leaf-600">{{ $value }}</a>
+                                @else{{ $value }}@endif
+                            </dd>
+                        </div>
+                    @endif
+                @endforeach
             </dl>
-            <ul class="mt-8 flex flex-wrap gap-3">@foreach(config('agroharvest.social') as $n => $u)<li><a href="{{ $u }}" class="btn btn-outline-dark !px-5 !py-2">{{ $n }}</a></li>@endforeach</ul>
-        </div>
-
-        <div id="contact-form" class="reveal lg:col-span-7" style="--d:150ms">
-            <div class="rounded-2xl bg-sand-50 p-6 ring-1 ring-sand-200 sm:p-10">
-                <h2 class="text-3xl text-forest-900">{{ t('contact.form_title') }}</h2>
-                @if(session('status'))<p role="status" class="mt-5 rounded-lg bg-leaf-100 p-4 text-forest-800">{{ session('status') }}</p>@endif
-                <form method="POST" action="{{ route('contact.store') }}" data-validate novalidate class="mt-6 grid gap-5 sm:grid-cols-2">
-                    @csrf
-                    <x-field name="name" label="Name" rules="required|min:2" autocomplete="name" />
-                    <x-field name="email" label="Email" type="email" rules="required|email" autocomplete="email" />
-                    <x-field name="phone" label="Phone" type="tel" rules="phone" autocomplete="tel" />
-                    <x-field name="subject" label="Subject" rules="required|min:3" />
-                    <x-field name="message" label="Message" textarea :rows="6" rules="required|min:10" class="sm:col-span-2" />
-                    <div class="sm:col-span-2"><button type="submit" class="btn btn-dark">Send Message</button></div>
-                </form>
-            </div>
+            @if(array_filter(config('agroharvest.social'), fn ($u) => $u && $u !== '#'))
+                <ul class="mt-8 flex flex-wrap gap-3">@foreach(config('agroharvest.social') as $n => $u)@if($u && $u !== '#')<li><a href="{{ $u }}" target="_blank" rel="noopener" class="btn btn-outline-dark !px-5 !py-2">{{ $n }}</a></li>@endif @endforeach</ul>
+            @endif
         </div>
     </div>
 </section>
 
+@if($map !== '' && str_starts_with($map, 'https://'))
 <section class="pb-24" aria-label="Map">
-    <div class="container-x">
-        <div class="relative grid h-80 place-items-center overflow-hidden rounded-2xl bg-sand-100 text-center ring-1 ring-sand-200 sm:h-96" role="img" aria-label="Map placeholder">
-            <x-img name="green-hills" alt="" class="absolute inset-0 opacity-20" />
-            <div class="relative px-6">
-                <svg class="mx-auto h-10 w-10 text-leaf-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
-                <p class="mt-3 font-display text-2xl text-forest-900">{{ t('contact.map_title') }}</p>
-                <p class="text-sm text-ink/60">{{ t('contact.map_text') }}</p>
-            </div>
-        </div>
-    </div>
+    <div class="container-x"><iframe src="{{ $map }}" title="Our location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="h-80 w-full rounded-2xl ring-1 ring-sand-200 sm:h-96"></iframe></div>
 </section>
+@endif
 @endsection

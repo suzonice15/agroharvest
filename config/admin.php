@@ -173,11 +173,17 @@ return [
             ['key' => 'mission', 'label' => 'Mission', 'type' => 'textarea'],
             ['key' => 'vision', 'label' => 'Vision', 'type' => 'textarea'],
         ],
+        'Logo & browser icon' => [
+            ['key' => 'brand.logo', 'label' => 'Website logo', 'type' => 'image', 'size' => '600 × 400 px (landscape, transparent or white background)', 'min' => [300, 150], 'help' => 'Shown in the menu bar, footer and admin login.'],
+            ['key' => 'brand.favicon', 'label' => 'Browser tab icon (favicon)', 'type' => 'image', 'size' => '512 × 512 px (square)', 'min' => [128, 128], 'help' => 'The small icon on the browser tab. A simple square picture works best.'],
+        ],
         'Contact details' => [
             ['key' => 'contact.email', 'label' => 'Email', 'type' => 'text'],
             ['key' => 'contact.phone', 'label' => 'Phone', 'type' => 'text'],
             ['key' => 'contact.whatsapp', 'label' => 'WhatsApp number (shown in the menu bar)', 'type' => 'text', 'help' => 'With country code, for example +8801XXXXXXXXX. Leave empty to use the phone number above.'],
-            ['key' => 'contact.address', 'label' => 'Address', 'type' => 'text'],
+            ['key' => 'contact.registered_address', 'label' => 'Registered address', 'type' => 'textarea'],
+            ['key' => 'contact.address', 'label' => 'Corporate address (also used in the footer)', 'type' => 'textarea'],
+            ['key' => 'contact.map_url', 'label' => 'Google Maps embed link (optional)', 'type' => 'text', 'help' => 'Google Maps → Share → Embed a map → copy only the link inside src="…". Leave empty to hide the map on the Contact page.'],
             ['key' => 'contact.hours', 'label' => 'Opening hours', 'type' => 'text'],
         ],
         'Search engines (SEO) & analytics' => [

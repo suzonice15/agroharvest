@@ -11,11 +11,18 @@ return [
     'description' => 'Agro Harvest is an agribusiness focused on quality seeds, crop solutions, farming technology and sustainable agriculture.',
 
     'contact' => [
-        'email' => env('AH_EMAIL', 'hello@agroharvest.example'),
-        'phone' => env('AH_PHONE', '+00 000 000 0000'),
+        'email' => env('AH_EMAIL', 'agroharvest20.com'),
+        'phone' => env('AH_PHONE', ''),
         'whatsapp' => env('AH_WHATSAPP', ''), // empty = use the phone number
-        'address' => env('AH_ADDRESS', 'Company address — to be added'),
+        'registered_address' => env('AH_REGISTERED_ADDRESS', 'Boyrakulghat, Pogaldigha (2055), Shorishabari, Jamalpur, Moymenshing.'),
+        'address' => env('AH_ADDRESS', 'Arshi Nogar, Moddher char, Mohhampur, Dhaka.'), // corporate address
+        'map_url' => env('AH_MAP_URL', ''),
         'hours' => 'Sun – Thu, 9:00 – 17:00',
+    ],
+
+    'brand' => [
+        'logo' => 'logo-transparent.png',    // website logo (public/images or an upload)
+        'favicon' => 'logo.png', // browser tab icon
     ],
 
     'social' => [

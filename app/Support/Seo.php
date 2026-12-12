@@ -15,7 +15,7 @@ class Seo
             '@type' => 'Organization',
             'name' => config('agroharvest.name'),
             'url' => url('/'),
-            'logo' => asset('images/logo.png'),
+            'logo' => Img::brand('logo'),
             'description' => config('agroharvest.description'),
             'email' => $c['email'] ?? null,
             'telephone' => $c['phone'] ?? null,
@@ -50,7 +50,7 @@ class Seo
             'datePublished' => $item->published_at?->toIso8601String(),
             'dateModified' => ($item->updated_at ?? $item->published_at)?->toIso8601String(),
             'author' => ['@type' => 'Person', 'name' => $item->author ?? config('agroharvest.name')],
-            'publisher' => ['@type' => 'Organization', 'name' => config('agroharvest.name'), 'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo.png')]],
+            'publisher' => ['@type' => 'Organization', 'name' => config('agroharvest.name'), 'logo' => ['@type' => 'ImageObject', 'url' => Img::brand('logo')]],
             'mainEntityOfPage' => url()->current(),
         ]);
     }

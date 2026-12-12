@@ -38,6 +38,14 @@ class Img
         return asset('images/'.$v);
     }
 
+    /** Website logo / browser icon chosen in Site settings. */
+    public static function brand(string $which): string
+    {
+        $v = (string) config("agroharvest.brand.{$which}");
+
+        return self::url($v !== '' ? $v : ($which === 'logo' ? 'logo-transparent.png' : 'logo.png'));
+    }
+
     /** Names the admin can pick from. */
     public static function library(): array
     {
@@ -45,6 +53,11 @@ class Img
         foreach (File::glob(public_path('images/agro/*.jpg')) as $f) {
             $n = basename($f, '.jpg');
             $out[$n] = $n;
+        }
+        foreach (File::glob(public_path('images/*.{jpg,jpeg,png}'), GLOB_BRACE) as $f) { // pictures placed straight in public/images
+            if (! str_starts_with(basename($f), 'noise')) {
+                $out[basename($f)] = 'photo: '.basename($f);
+            }
         }
         foreach (File::glob(public_path('images/slider/*-lg.jpg')) as $f) {
             $out['slider/'.basename($f)] = 'slider: '.basename($f, '.jpg');

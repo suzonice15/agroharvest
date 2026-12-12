@@ -31,8 +31,8 @@
     <meta name="twitter:image" content="{{ $ogImage }}">
     @yield('og_extra')
     <meta name="theme-color" content="#0f2e1d">
-    <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo.png') }}">
+    <link rel="icon" href="{{ \App\Support\Img::brand('favicon') }}">
+    <link rel="apple-touch-icon" href="{{ \App\Support\Img::brand('favicon') }}">
     <link rel="sitemap" type="application/xml" href="{{ url('/sitemap.xml') }}">
     <x-seo.jsonld :data="\App\Support\Seo::organization()" />
     <x-seo.jsonld :data="\App\Support\Seo::website()" />

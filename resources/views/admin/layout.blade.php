@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') · Agro Harvest Admin</title>
-    <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
+    <link rel="icon" href="{{ \App\Support\Img::brand('favicon') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
@@ -27,7 +27,7 @@
 <div class="flex min-h-screen">
     <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] -translate-x-full flex-col overflow-y-auto bg-gradient-to-b from-forest-950 via-forest-900 to-forest-800 p-4 transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:translate-x-0">
         <a href="{{ route('admin.dashboard') }}" class="mb-6 flex items-center gap-3 rounded-xl bg-white/5 p-3">
-            <img src="{{ asset('images/logo.png') }}" alt="" class="h-11 w-11 rounded-full bg-white p-0.5">
+            <img src="{{ \App\Support\Img::brand('logo') }}" alt="" class="h-11 w-auto max-w-[5rem] ">
             <span class="font-display text-base font-bold leading-tight text-white">Agro Harvest<span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-400">Admin panel</span></span>
         </a>
         <nav class="flex-1 space-y-5 pb-4" aria-label="Admin">

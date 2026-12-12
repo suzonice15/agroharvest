@@ -48,7 +48,7 @@
             <address class="mt-8 space-y-1 text-sm not-italic">
                 <p>{{ $c['address'] }}</p>
                 <p><a href="mailto:{{ $c['email'] }}" class="hover:text-leaf-400">{{ $c['email'] }}</a></p>
-                <p>{{ $c['phone'] }}</p>
+                @if($c['phone'])<p>{{ $c['phone'] }}</p>@endif
             </address>
         </div>
     </div>
