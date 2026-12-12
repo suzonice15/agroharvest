@@ -2,9 +2,9 @@
 @php $slides = collect($images)->filter()->values(); @endphp
 <section class="relative isolate flex overflow-hidden bg-forest-950 text-white {{ $wave ? 'min-h-[42vh] items-center text-center' : 'min-h-[56vh] items-end' }}" aria-labelledby="page-title">
     @if($slides->count() > 1)
-        <div class="absolute inset-0 -z-20" data-hero-carousel data-interval="5000" aria-hidden="true">
+        <div class="absolute inset-0 -z-20" data-hero-carousel data-interval="2000" aria-hidden="true">
             @foreach($slides as $i => $slide)
-                <x-img :name="$slide" alt="" :eager="$i === 0" sizes="100vw" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 {{ $i === 0 ? 'opacity-100' : 'opacity-0' }}" data-slide />
+                <x-img :name="$slide" alt="" :eager="$i === 0" sizes="100vw" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-700 {{ $i === 0 ? 'opacity-100' : 'opacity-0' }}" data-slide />
             @endforeach
         </div>
     @else

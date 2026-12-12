@@ -341,5 +341,5 @@ document.querySelectorAll('[data-hero-carousel]').forEach((box) => {
         slides[i].classList.replace('opacity-100', 'opacity-0');
         i = (i + 1) % slides.length;
         slides[i].classList.replace('opacity-0', 'opacity-100');
-    }, Number(box.dataset.interval) || 5000);
+    }, Number(box.dataset.interval) || 2000);
 });
