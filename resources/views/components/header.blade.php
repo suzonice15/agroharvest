@@ -29,8 +29,8 @@
     $wa = trim((string) (config('agroharvest.contact.whatsapp') ?: config('agroharvest.contact.phone')));
     $waDigits = preg_replace('/\D+/', '', $wa);
 @endphp
-<header id="site-header" class="relative z-50 mt-3 sm:mt-5 {{ $base }} group/h">
-    <div class="container-x flex h-14 items-center justify-between gap-6 sm:h-20">
+<header id="site-header" class="relative z-50 mt-3 sm:mt-6 {{ $base }} group/h">
+    <div class="container-x flex h-12 items-center justify-between gap-6 sm:h-[4.25rem]">
         <x-logo compact />
 
         <nav class="hidden xl:block" aria-label="Main">
@@ -77,7 +77,7 @@
         </div>
     </div>
 
-    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-3.5rem)] sm:max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-forest-900/10 bg-white text-forest-900 xl:hidden">
+    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-3rem)] sm:max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-forest-900/10 bg-white text-forest-900 xl:hidden">
         <ul class="container-x divide-y divide-forest-900/10 py-2">
             @foreach($nav as $item)
                 @php $active = request()->routeIs($item['match']); @endphp

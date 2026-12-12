@@ -116,13 +116,41 @@ class Img
         if (imagesx($src) > 1800) {
             $src = imagescale($src, 1800);
         }
-        // flatten transparency onto white
+        // pictures with transparency (logos, icons) stay PNG so the see-through parts survive
+        if (self::hasTransparency($src)) {
+            imagesavealpha($src, true);
+            imagepng($src, public_path("{$dir}/{$base}.png"), 9);
+
+            return "{$dir}/{$base}.png";
+        }
+        // everything else: flatten onto white and save as a small JPEG
         $canvas = imagecreatetruecolor(imagesx($src), imagesy($src));
         imagefill($canvas, 0, 0, imagecolorallocate($canvas, 255, 255, 255));
         imagecopy($canvas, $src, 0, 0, 0, 0, imagesx($src), imagesy($src));
         imagejpeg($canvas, public_path("{$dir}/{$base}.jpg"), 82);
 
         return "{$dir}/{$base}.jpg";
+    }
+
+    /** Does the GD image have any see-through pixel? (samples a grid, plus the four edges' midpoints) */
+    private static function hasTransparency(\GdImage $img): bool
+    {
+        if (! imageistruecolor($img)) {
+            return imagecolortransparent($img) >= 0;
+        }
+        $w = imagesx($img);
+        $h = imagesy($img);
+        $sx = max(1, intdiv($w, 60));
+        $sy = max(1, intdiv($h, 60));
+        for ($y = 0; $y < $h; $y += $sy) {
+            for ($x = 0; $x < $w; $x += $sx) {
+                if (((imagecolorat($img, $x, $y) >> 24) & 0x7F) > 0) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /** Is this picture still used by any record (including trashed ones) or page-content setting? */
