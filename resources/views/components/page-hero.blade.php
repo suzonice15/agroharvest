@@ -1,6 +1,6 @@
 @props(['eyebrow' => null, 'title', 'text' => null, 'image' => 'green-fields-dusk', 'alt' => '', 'wave' => false, 'images' => []])
 @php $slides = collect($images)->filter()->values(); @endphp
-<section class="relative isolate flex overflow-hidden bg-forest-950 text-white {{ $wave ? 'min-h-[42vh] items-center text-center' : 'min-h-[56vh] items-end' }}" aria-labelledby="page-title">
+<section class="relative isolate flex overflow-hidden bg-forest-950 text-white {{ $wave ? 'min-h-[42vh] items-center text-center' : ($slides->count() > 1 ? 'min-h-[56vh] lg:min-h-[min(56.25vw,88vh)] items-end' : 'min-h-[56vh] items-end') }}" aria-labelledby="page-title">
     @if($slides->count() > 1)
         <div class="absolute inset-0 -z-20" data-hero-carousel data-interval="2000" aria-hidden="true">
             @foreach($slides as $i => $slide)
