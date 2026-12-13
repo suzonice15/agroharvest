@@ -25,12 +25,12 @@
     ];
     // Solid menu bar: pictures start below it, never underneath
     // Floats over the top picture; Seedway-style: light grey translucent bar, charcoal text, logo overhanging the bar
-    $base = 'bg-[#EBECED] text-[#4f4a4c] backdrop-blur shadow-sm';
+    $base = 'text-[#4f4a4c] shadow-sm';
     $wa = trim((string) (config('agroharvest.contact.whatsapp') ?: config('agroharvest.contact.phone')));
     $waDigits = preg_replace('/\D+/', '', $wa);
 @endphp
-<header id="site-header" class="absolute inset-x-0 top-[25px] z-50 data-[stuck]:fixed data-[stuck]:top-0 {{ $base }} group/h">
-    <div class="container-x flex h-10 items-center justify-between gap-6 sm:h-12">
+<header id="site-header" class="absolute inset-x-0 top-[25px] z-50 data-[stuck]:fixed data-[stuck]:top-0 {{ $base }} group/h" style="background-color:#EBECED !important;">
+    <div class="container-x flex h-10 items-center justify-between gap-6 sm:h-12 group-data-[stuck]/h:h-12 sm:group-data-[stuck]/h:h-14">
         <x-logo compact />
 
         <nav class="hidden xl:block" aria-label="Main">
