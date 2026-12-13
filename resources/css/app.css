@@ -141,5 +141,5 @@
 
 /* menu slides in when it sticks to the top after scrolling */
 #site-header[data-stuck] { animation: header-drop .3s ease-out; }
-@keyframes header-drop { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes header-drop { from { transform: translateY(calc(-100% - 60px)); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { #site-header[data-stuck] { animation: none; } }
