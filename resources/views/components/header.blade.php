@@ -24,13 +24,13 @@
         ['label' => 'Contact Us', 'route' => 'contact', 'match' => 'contact', 'children' => []],
     ];
     // Solid menu bar: pictures start below it, never underneath
-    // Seedway-style: light grey translucent bar, charcoal text, logo overhanging the bar
-    $base = 'bg-[#ecedee]/95 text-[#4f4a4c] backdrop-blur shadow-sm';
+    // Floats over the top picture; Seedway-style: light grey translucent bar, charcoal text, logo overhanging the bar
+    $base = 'bg-[#EBECED] text-[#4f4a4c] backdrop-blur shadow-sm';
     $wa = trim((string) (config('agroharvest.contact.whatsapp') ?: config('agroharvest.contact.phone')));
     $waDigits = preg_replace('/\D+/', '', $wa);
 @endphp
-<header id="site-header" class="relative z-50 mt-3 sm:mt-6 {{ $base }} group/h">
-    <div class="container-x flex h-12 items-center justify-between gap-6 sm:h-[4.25rem]">
+<header id="site-header" class="absolute inset-x-0 top-[25px] z-50 data-[stuck]:fixed data-[stuck]:top-0 {{ $base }} group/h">
+    <div class="container-x flex h-10 items-center justify-between gap-6 sm:h-12">
         <x-logo compact />
 
         <nav class="hidden xl:block" aria-label="Main">
@@ -77,13 +77,13 @@
         </div>
     </div>
 
-    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-3rem)] sm:max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-forest-900/10 bg-white text-forest-900 xl:hidden">
+    <div id="mobile-menu" class="hidden max-h-[calc(100dvh-70px)] sm:max-h-[calc(100dvh-82px)] overflow-y-auto border-t border-forest-900/10 bg-white text-forest-900 xl:hidden">
         <ul class="container-x divide-y divide-forest-900/10 py-2">
             @foreach($nav as $item)
                 @php $active = request()->routeIs($item['match']); @endphp
                 <li>
                     @if($item['children'])
-                        <button type="button" data-accordion-btn aria-expanded="false" class="group flex min-h-14 w-full cursor-pointer items-center justify-between py-3 text-left text-[17px] font-semibold tracking-tight {{ $active ? 'text-leaf-600' : 'text-forest-900' }}">
+                        <button type="button" data-accordion-btn aria-expanded="false" class="group flex min-h-14 w-full cursor-pointer items-center justify-between py-3 text-left text-[16px] font-normal {{ $active ? 'text-leaf-600' : 'text-forest-900' }}">
                             {{ $item['label'] }}
                             <svg class="h-4 w-4 text-forest-900/60 transition-transform duration-200 group-aria-expanded:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m2 4.5 4 4 4-4"/></svg>
                         </button>
@@ -93,7 +93,7 @@
                             @endforeach
                         </ul>
                     @else
-                        <a href="{{ route($item['route']) }}" class="flex min-h-14 items-center py-3 text-[17px] font-semibold tracking-tight {{ $active ? 'text-leaf-600' : 'text-forest-900' }}">{{ $item['label'] }}</a>
+                        <a href="{{ route($item['route']) }}" class="flex min-h-14 items-center py-3 text-[16px] font-normal {{ $active ? 'text-leaf-600' : 'text-forest-900' }}">{{ $item['label'] }}</a>
                     @endif
                 </li>
             @endforeach

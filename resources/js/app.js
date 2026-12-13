@@ -3,7 +3,10 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 /* ---------- Header: scroll state, dropdowns, mobile menu ---------- */
 const header = document.getElementById('site-header');
 if (header) {
-    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 40);
+    const onScroll = () => {
+        header.toggleAttribute('data-scrolled', window.scrollY > 40);
+        header.toggleAttribute('data-stuck', window.scrollY > 200); // menu sticks to the top after 200px
+    };
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
 }
